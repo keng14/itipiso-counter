@@ -6,7 +6,7 @@
 
 > A single-file, mobile-first web app for counting daily *Itipiso* (Buddha-guna) chanting rounds — one round per year of your age — with a monthly checklist, a Three.js light-and-shadow backdrop that brightens as you progress, and built-in data backup. Thai UI.
 
-**Demo:** https://keng14.github.io/itipiso-chanting-counter/ *(ใช้ได้หลังเปิด GitHub Pages ตามขั้นตอนด้านล่าง)*
+**Demo:** https://keng14.github.io/itipiso-counter/ 
 
 ---
 
