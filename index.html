@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>นับบทสวดอิติปิโส</title>
+<meta name="theme-color" content="#7C3AED" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="อิติปิโส" />
+<script>try{var __p=JSON.parse(localStorage.getItem('itipisoPrefs')||'null');if(__p&&[100,115,130,150,175].indexOf(__p.fontScale)>-1)document.documentElement.style.fontSize=__p.fontScale+'%';}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-primary:#7C3AED;
+    --color-secondary:#8B5CF6;
+    --color-accent:#059669;
+    --color-background:#FAF5FF;
+    --color-foreground:#0F172A;
+    --color-card:#FFFFFF;
+    --color-muted:#F7F3FD;
+    --color-muted-foreground:#475569;
+    --color-border:#EFE7FC;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Raleway',sans-serif;
+    color:var(--color-foreground);
+    background:linear-gradient(135deg, rgba(250,245,255,0.95), rgba(238,231,252,0.95));
+    min-height:100vh; min-height:100dvh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .font-heading{font-family:'Lora',serif;}
+  body.no-3d{ background:radial-gradient(circle at 50% 18%, rgba(167,139,250,.45), rgba(250,245,255,0) 55%), linear-gradient(135deg,#faf5ff,#eee7fc); background-attachment:fixed; }
+
+  #bg-canvas{
+    position:fixed; inset:0; z-index:-1; opacity:0.75; pointer-events:none;
+  }
+
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  .wrap{ max-width:680px; margin:0 auto; padding:16px; position:relative; padding-left:max(16px,env(safe-area-inset-left)); padding-right:max(16px,env(safe-area-inset-right)); padding-bottom:max(16px,env(safe-area-inset-bottom)); }
+  .skip-link{ position:absolute; left:8px; top:-80px; z-index:100; background:#4c1d95; color:#fff; padding:12px 18px; border-radius:10px; font-weight:700; text-decoration:none; }
+  .skip-link:focus{ top:8px; outline:3px solid #fbbf24; }
+  @media (min-width:760px){ .wrap{ max-width:760px; padding-top:24px; } }
+  @media (min-width:1000px){
+    .wrap{ max-width:1160px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:32px; align-items:start; padding-left:32px; padding-right:32px; }
+    .app-header, .rem-banner, .app-footer{ grid-column:1 / -1; }
+    .popup{ max-width:480px; }
+  }
+  @media (min-width:1400px){ .wrap{ max-width:1280px; } h1{ font-size:2.4rem; } }
+  .font-row{ display:grid; grid-template-columns:1fr auto 1fr 1.5fr; gap:8px; align-items:center; }
+  .font-row output{ font-weight:800; color:#4c1d95; text-align:center; min-width:3.4em; }
+  .font-row .btn{ padding:10px 8px; }
+  @media (max-width:420px){ .font-row{ grid-template-columns:1fr auto 1fr; } .font-row #fontReset{ grid-column:1 / -1; } }
+  .stat-num{ overflow-wrap:anywhere; }
+  .btn, .mode-btn, .help-btn{ overflow-wrap:anywhere; }
+  body.rm *, body.rm *::before, body.rm *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  body.rm .progressbar-fill .shine{ display:none; }
+  /* High-contrast theme */
+  body.hc{ background:#fff !important; --color-foreground:#000; --color-muted-foreground:#000; --color-border:#000; }
+  body.hc #bg-canvas{ display:none; }
+  body.hc *{ color:#000 !important; text-shadow:none !important; }
+  body.hc .neu-card, body.hc .stat-tile, body.hc .chant-text, body.hc .recite-box, body.hc .backup-info, body.hc .stats-msg, body.hc .rem-banner,
+  body.hc .btn-soft, body.hc .btn-muted, body.hc .mode-btn, body.hc .lang-seg, body.hc .help-btn, body.hc .cal-day, body.hc .week-dot, body.hc input, body.hc .backup-warn, body.hc .ob-lang-btn, body.hc .ob-icon, body.hc .progressbar-track{
+    background:#fff !important; border:3px solid #000 !important; box-shadow:none !important; }
+  body.hc .neu-card{ border-width:3px !important; }
+  body.hc .btn-primary, body.hc .btn-danger, body.hc .mode-btn[aria-pressed="true"], body.hc .lang-btn[aria-pressed="true"], body.hc .cal-day.done, body.hc .week-dot.done,
+  body.hc .progressbar-fill, body.hc #dailyCelebration, body.hc .chant-part-label, body.hc .ob-dot.on{ background:#000 !important; box-shadow:none !important; }
+  body.hc .btn-primary *, body.hc .btn-danger *, body.hc .mode-btn[aria-pressed="true"], body.hc .mode-btn[aria-pressed="true"] *, body.hc .lang-btn[aria-pressed="true"], body.hc .cal-day.done, body.hc .cal-day.done *,
+  body.hc .week-dot.done, body.hc .week-dot.done *, body.hc .progressbar-fill *, body.hc #dailyCelebration *, body.hc .chant-part-label, body.hc .btn-primary, body.hc .btn-danger{ color:#fff !important; }
+  body.hc .btn-primary:disabled{ background:#555 !important; }
+  body.hc .cal-day.today{ outline:4px solid #000; outline-offset:2px; }
+  body.hc .week-dot.today{ outline:4px solid #000; }
+  body.hc :focus-visible{ outline:4px solid #b45309 !important; outline-offset:3px !important; }
+  body.hc .backup-status.err{ text-decoration:underline; }
+  body.hc .popup-overlay{ background:rgba(0,0,0,.85); }
+
+  .neu-card{
+    background:var(--color-card);
+    border-radius:16px;
+    box-shadow:10px 10px 24px rgba(124,58,237,0.10), -10px -10px 24px rgba(255,255,255,0.9);
+  }
+  .neu-inset{
+    box-shadow:inset 4px 4px 10px rgba(124,58,237,0.10), inset -4px -4px 10px rgba(255,255,255,0.9);
+  }
+
+  h1{font-size:2rem;color:#4c1d95;margin:0 0 4px;}
+  .subtitle{color:#6d28d9;margin:0;}
+
+  .btn{
+    font-weight:700; border:none; border-radius:12px; cursor:pointer;
+    min-height:44px; padding:12px 16px; transition:transform .12s ease, background-color .2s ease;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn:focus-visible{outline:3px solid #7C3AED; outline-offset:2px;}
+  .btn-primary{background:linear-gradient(90deg,#7C3AED,#4F46E5); color:#fff; width:100%; font-size:1.1rem; box-shadow:0 8px 20px rgba(124,58,237,.35);}
+  .btn-primary:disabled{background:#d1d5db; box-shadow:none; cursor:not-allowed;}
+  .btn-soft{background:#EDE4FD; color:#5b21b6;}
+  .btn-soft:hover{background:#e0d2fb;}
+  .btn-muted{background:#e5e7eb; color:#374151;}
+  .btn-muted:hover{background:#d8dade;}
+  .btn-danger{background:#ef4444; color:#fff;}
+  .btn-danger:hover{background:#dc2626;}
+
+  .icon-btn{
+    min-width:44px; min-height:44px; display:flex; align-items:center; justify-content:center;
+    background:transparent; border:none; border-radius:10px; cursor:pointer; color:#6d28d9;
+  }
+  .icon-btn:hover{background:#ede4fd;}
+  .icon-btn:focus-visible{outline:3px solid #7C3AED; outline-offset:2px;}
+
+  input[type="number"]{
+    width:100%; padding:12px 14px; min-height:44px; font-size:1.1rem;
+    border:2px solid var(--color-border); border-radius:10px; background:#fff;
+  }
+  input[type="number"]:focus{outline:none; border-color:#7C3AED; box-shadow:0 0 0 3px rgba(124,58,237,.25);}
+  label{display:block; font-weight:600; color:#5b21b6; margin-bottom:6px;}
+
+  .progressbar-track{ width:100%; border-radius:999px; overflow:hidden; }
+  .progressbar-fill{ height:100%; transition:width .7s ease, background .5s ease; position:relative; display:flex; align-items:center; justify-content:flex-end; padding-right:10px;}
+  .progressbar-fill .shine{ position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation:shine 2.4s infinite; }
+  @keyframes shine{ 0%{opacity:.2;} 50%{opacity:.5;} 100%{opacity:.2;} }
+
+  .cal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .cal-month{ display:flex; flex-direction:column; align-items:center; gap:2px; font-weight:700; color:#5b21b6; }
+  .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .cal-dow{ text-align:center; font-size:.8rem; font-weight:700; color:#7c3aed; }
+  .cal-day{
+    aspect-ratio:1/1; min-height:2.75rem; border-radius:10px; border:none; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:.85rem;
+    background:#f3f4f6; color:#4b5563; transition:transform .1s ease, background .2s ease;
+  }
+  .cal-day{ min-width:0; }
+  @media (max-width:480px){ .cal-grid{ gap:4px; } .cal-day{ aspect-ratio:auto; height:2.75rem; } }
+  .cal-day:active{transform:scale(.95);}
+  .cal-day.today{ background:#ede4fd; border:2px solid #a78bfa; color:#6d28d9; font-weight:700; }
+  .cal-day.done{ background:linear-gradient(135deg,#34d399,#059669); color:#fff; box-shadow:0 4px 10px rgba(5,150,105,.35); }
+  .cal-day:focus-visible{ outline:3px solid #059669; outline-offset:2px; }
+
+  .chant-text{ background:#f5f0ff; border:2px solid #ddd0fb; border-radius:12px; padding:20px; text-align:center; color:#4c1d95; line-height:1.8; }
+
+  .recite-box{ border-radius:12px; padding:18px; text-align:center; }
+  .recite-box.water{ background:#eef2ff; border:2px solid #c7d2fe; color:#312e81; }
+  .recite-box.metta{ background:#fdf2f8; border:2px solid #fbcfe8; color:#831843; }
+
+  .popup-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:50;
+    display:flex; align-items:center; justify-content:center; padding:16px;
+  }
+  .popup{ max-width:420px; width:100%; text-align:center; padding:32px; }
+  .popup .emoji{ font-size:3rem; margin-bottom:12px; }
+
+  .stats-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:12px; }
+  .stat-tile{ background:#f5f0ff; border:2px solid #ddd0fb; border-radius:12px; padding:12px; text-align:center; }
+  .stat-num{ font-size:1.7rem; font-weight:800; color:#4c1d95; line-height:1.2; }
+  .stat-unit{ font-size:.85rem; font-weight:600; color:#7c3aed; }
+  .stat-label{ font-size:.8rem; color:#5b21b6; margin-top:2px; }
+  .stats-since{ font-size:.85rem; color:var(--color-muted-foreground); line-height:1.6; margin-bottom:12px; }
+  .week-strip{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:12px; }
+  .week-item{ min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .week-dow{ font-size:.8rem; font-weight:700; color:#7c3aed; }
+  .week-dot{ width:100%; max-width:2.2rem; aspect-ratio:1/1; height:auto; min-width:0; border-radius:50%; background:#f3f4f6; color:#4b5563; display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:600; }
+  .week-dot.done{ background:linear-gradient(135deg,#34d399,#059669); color:#fff; }
+  .week-dot.today{ outline:3px solid #a78bfa; outline-offset:2px; }
+  .stats-msg{ background:#ecfdf5; border:2px solid #a7f3d0; color:#065f46; border-radius:12px; padding:10px 12px; font-size:.9rem; line-height:1.6; }
+  .backup-info{ background:#f5f0ff; border:2px solid #ddd0fb; border-radius:12px; padding:12px 14px; font-size:.9rem; color:#4c1d95; line-height:1.7; margin-bottom:14px; }
+  .backup-warn{ margin-top:6px; padding:8px 10px; border-radius:8px; background:#fffbeb; border:1px solid #fcd34d; color:#92400e; font-size:.85rem; }
+  .backup-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .backup-grid .full{ grid-column:1/-1; }
+  .backup-status{ margin-top:12px; font-size:.9rem; line-height:1.5; }
+  .backup-status.ok{ color:#047857; }
+  .backup-status.err{ color:#b91c1c; }
+  input[type="time"]{ width:100%; min-height:44px; padding:10px 14px; font-size:1rem; font-family:inherit; border:2px solid #ddd0fb; border-radius:12px; background:#fff; color:#4c1d95; box-sizing:border-box; }
+  input[type="time"]:focus{ outline:none; border-color:#7C3AED; box-shadow:0 0 0 3px rgba(124,58,237,.25); }
+  .mode-seg{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .mode-btn{ min-height:44px; border:2px solid #ddd0fb; background:#fff; color:#5b21b6; border-radius:12px; padding:8px 10px; font-family:inherit; font-size:1rem; font-weight:700; cursor:pointer; line-height:1.3; }
+  .mode-btn small{ display:block; font-size:.75rem; font-weight:500; opacity:.85; }
+  .mode-btn[aria-pressed="true"]{ background:linear-gradient(135deg,#8b5cf6,#7c3aed); border-color:#7c3aed; color:#fff; }
+  .mode-btn:focus-visible{ outline:3px solid #a78bfa; outline-offset:2px; }
+  .chant-part + .chant-part{ margin-top:14px; padding-top:14px; border-top:1px dashed #c4b5fd; }
+  .chant-part-label{ display:inline-block; font-size:.78rem; font-weight:700; color:#fff; background:#7c3aed; border-radius:999px; padding:2px 12px; margin-bottom:6px; }
+  .rem-banner{ display:none; align-items:center; gap:10px; background:#fffbeb; border:2px solid #fcd34d; color:#92400e; border-radius:12px; padding:12px 14px; margin-bottom:16px; font-weight:600; line-height:1.5; }
+  .rem-banner button{ margin-left:auto; min-height:44px; min-width:44px; border:0; background:transparent; color:#92400e; font-weight:700; cursor:pointer; font-family:inherit; }
+  .switch-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; margin-bottom:12px; }
+  .switch-row input[type="checkbox"]{ width:26px; height:26px; accent-color:#7c3aed; }
+  .hint{ font-size:.85rem; color:var(--color-muted-foreground); line-height:1.6; }
+  .share-img{ width:100%; height:auto; border-radius:12px; border:2px solid #ddd0fb; display:block; margin:0 auto 14px; }
+  a.btn{ text-decoration:none; display:flex; align-items:center; justify-content:center; box-sizing:border-box; }
+  .top-tools{ display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .lang-seg{ display:inline-grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; background:#f5f0ff; border:2px solid #ddd0fb; border-radius:999px; }
+  .lang-btn{ min-height:44px; min-width:64px; padding:0 14px; border:0; border-radius:999px; background:transparent; color:#5b21b6; font-family:inherit; font-size:.95rem; font-weight:700; cursor:pointer; }
+  .lang-btn[aria-pressed="true"]{ background:linear-gradient(135deg,#8b5cf6,#7c3aed); color:#fff; }
+  .help-btn{ min-height:44px; padding:0 16px; border:2px solid #ddd0fb; border-radius:999px; background:#fff; color:#5b21b6; font-family:inherit; font-size:.95rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+  .lang-btn:focus-visible,.help-btn:focus-visible,.ob-lang-btn:focus-visible{ outline:3px solid #a78bfa; outline-offset:2px; }
+  #onboard{ z-index:70; }
+  .ob-card{ max-width:420px; width:100%; padding:28px 24px; text-align:center; }
+  .ob-icon{ width:84px; height:84px; margin:0 auto 14px; border-radius:50%; background:linear-gradient(135deg,#ede9fe,#d1fae5); display:flex; align-items:center; justify-content:center; color:#6d28d9; }
+  .ob-title{ margin:0 0 8px; color:#4c1d95; font-size:1.4rem; }
+  .ob-body{ margin:0 0 18px; color:#4c1d95; line-height:1.7; min-height:5.2em; }
+  .ob-dots{ display:flex; justify-content:center; gap:8px; margin-bottom:18px; }
+  .ob-dot{ width:10px; height:10px; border-radius:50%; background:#ddd0fb; }
+  .ob-dot.on{ background:#7c3aed; width:26px; border-radius:6px; }
+  .ob-actions{ display:grid; grid-template-columns:1fr 2fr; gap:10px; }
+  .ob-lang-btn{ display:block; width:100%; min-height:60px; margin-bottom:12px; border:2px solid #ddd0fb; border-radius:14px; background:#fff; color:#4c1d95; font-family:inherit; font-size:1.2rem; font-weight:800; cursor:pointer; }
+  .ob-lang-btn:hover{ border-color:#7c3aed; background:#f5f0ff; }
+  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+  .collapse-head{ display:flex; align-items:center; gap:8px; width:100%; min-height:44px; padding:0; margin:0; background:none; border:0; color:inherit; font:inherit; text-align:left; cursor:pointer; border-radius:10px; }
+  .collapse-head:focus-visible{ outline:3px solid #a78bfa; outline-offset:2px; }
+  .collapse-head .chev{ margin-left:auto; flex:none; transition:transform .2s ease; }
+  .collapse-head[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+  .collapse-body{ padding-top:10px; }
+  @media (prefers-reduced-motion: reduce){ .collapse-head .chev{ transition:none; } }
+  @media (prefers-reduced-motion: reduce){
+    .progressbar-fill .shine{ animation:none; }
+    .popup-bounce{ animation:none !important; }
+    .popup-pulse{ animation:none !important; }
+  }
+
+  @keyframes bounceIn{ 0%,20%,40%,60%,80%,100%{transform:translateY(0);} 40%{transform:translateY(-14px);} 60%{transform:translateY(-6px);} }
+  .popup-bounce{ animation:bounceIn 1s ease; }
+  @keyframes pulseGlow{ 0%,100%{opacity:1;} 50%{opacity:.85;} }
+  .popup-pulse{ animation:pulseGlow 2s ease infinite; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<main class="wrap" id="main" tabindex="-1">
+  <div class="sr-only" id="liveAnnounce" role="status" aria-live="polite"></div>
+
+  <header class="app-header" style="text-align:center; margin:32px 0;">
+    <h1 class="font-heading">🙏 นับบทสวดอิติปิโส</h1>
+    <p class="subtitle">สวดตามอายุของคุณในแต่ละวัน</p>
+    <div class="top-tools">
+      <div class="lang-seg" role="group" aria-label="ภาษา / Language">
+        <button type="button" class="lang-btn" data-lang="th" aria-pressed="true" lang="th">ไทย</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">English</button>
+      </div>
+      <div class="lang-seg" role="group" aria-label="ขนาดตัวอักษร">
+        <button type="button" class="lang-btn" id="fontDown" aria-label="ลดขนาดตัวอักษร">A−</button>
+        <button type="button" class="lang-btn" id="fontUp" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+      </div>
+      <button type="button" class="help-btn" id="helpBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" stroke-linecap="round"/></svg>
+        วิธีใช้
+      </button>
+    </div>
+  </header>
+
+  <div class="rem-banner" id="reminderBanner" role="status">
+    <span id="reminderBannerText">ถึงเวลาสวดมนต์แล้ว วันนี้ยังไม่ได้สวด</span>
+    <button type="button" id="reminderDismissBtn" aria-label="ปิดการเตือนวันนี้">ปิด</button>
+  </div>
+
+  <div class="col-main">
+  <!-- Start screen -->
+  <div class="neu-card" id="startScreen" style="padding:32px; margin-bottom:24px;">
+    <h2 class="font-heading" style="text-align:center;color:#4c1d95;margin-top:0;">เริ่มต้นสวดมนต์</h2>
+    <div style="margin-bottom:24px;">
+      <label for="ageInput">กรอกอายุของคุณ</label>
+      <input type="number" id="ageInput" placeholder="เช่น 25" min="1" max="120" />
+      <p id="ageHint" style="font-size:.9rem;color:#7c3aed;margin-top:8px;">จะสวด 0 รอบตามอายุของคุณ</p>
+    </div>
+    <div style="margin-bottom:24px;">
+      <div style="font-weight:600;color:#5b21b6;margin-bottom:6px;" id="modeLabelStart">เลือกบทสวด</div>
+      <div class="mode-seg" role="group" aria-labelledby="modeLabelStart">
+        <button type="button" class="mode-btn" data-mode="short" aria-pressed="true">บทย่อ<small>พุทธคุณ</small></button>
+        <button type="button" class="mode-btn" data-mode="full" aria-pressed="false">บทเต็ม<small>พุทธ ธรรม สังฆคุณ</small></button>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="startBtn" disabled>เริ่มสวดมนต์</button>
+  </div>
+
+  <!-- Chanting screen -->
+  <div class="neu-card" id="chantScreen" style="padding:32px; margin-bottom:24px; display:none;">
+    <div id="dailyCelebration" role="status" aria-live="polite" style="display:none; margin-bottom:24px; background:linear-gradient(90deg,#34d399,#10b981); color:#fff; padding:16px; border-radius:12px; text-align:center;" class="popup-pulse">
+      <div style="font-size:1.5rem;margin-bottom:4px;">🎉 สาธุ! 🎉</div>
+      <div style="font-weight:700;">สวดครบแล้ววันนี้!</div>
+    </div>
+
+    <div style="text-align:center; margin-bottom:24px;">
+      <div style="font-size:3.5rem; font-weight:800; color:#4c1d95;">
+        <span id="currentCountLabel">0</span>
+        <span style="font-size:1.8rem; color:#7c3aed;"> / <span id="targetRoundsLabel">0</span></span>
+      </div>
+      <div style="color:#6d28d9;">รอบที่สวดแล้ว</div>
+    </div>
+
+    <div style="margin-bottom:24px;">
+      <div class="progressbar-track neu-inset" id="progressBarTrack" style="height:32px; border:2px solid #ddd0fb;" role="progressbar" aria-label="ความคืบหน้าของรอบสวดวันนี้" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progressbar-fill" id="progressFill" style="width:0%; background:linear-gradient(90deg,#a78bfa,#7c3aed);">
+          <div class="shine"></div>
+          <span id="progressPercentLabel" style="color:#fff;font-weight:700;position:relative;z-index:1;"></span>
+        </div>
+      </div>
+      <div id="progressStatusLabel" style="text-align:center; margin-top:10px; font-weight:700; color:#5b21b6;"></div>
+    </div>
+
+    <div class="mode-seg" role="group" aria-label="เลือกบทสวด" style="margin-bottom:12px;">
+      <button type="button" class="mode-btn" data-mode="short" aria-pressed="true">บทย่อ<small>พุทธคุณ</small></button>
+      <button type="button" class="mode-btn" data-mode="full" aria-pressed="false">บทเต็ม<small>พุทธ ธรรม สังฆคุณ</small></button>
+    </div>
+    <div class="chant-text" style="margin-bottom:24px;">
+      <h2 class="font-heading" style="margin-top:0;font-size:1.17rem;" id="chantTitle"></h2>
+      <div id="chantParts"></div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <button class="btn btn-primary" id="chantBtn">สวดครบ 1 รอบ</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <button class="btn btn-soft" id="resetBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          เริ่มใหม่
+        </button>
+        <button class="btn btn-muted" id="newSessionBtn">เปลี่ยนอายุ</button>
+      </div>
+    </div>
+
+    <div id="afterCompleteBox" style="display:none; margin-top:24px;">
+      <div style="text-align:center; padding:16px; background:#ecfdf5; border:2px solid #a7f3d0; border-radius:12px; margin-bottom:16px;">
+        <div style="color:#065f46; font-weight:700; font-size:1.1rem;">✓ วันนี้สวดครบแล้ว</div>
+      </div>
+      <div class="recite-box water" style="margin-bottom:16px;">
+        <h3 class="font-heading" style="margin-top:0;">💧 บทกรวดน้ำ</h3>
+        <p style="font-size:1.1rem;">อิทัง เม ญาตีนัง โหตุ สุขิตา โหนตุ ญาตะโย</p>
+        <p style="font-size:.85rem; font-style:italic; margin-bottom:0;">"ขออานิสงส์นี้จงสำเร็จแก่ญาติทั้งหลาย ขอญาติทั้งหลายจงเป็นสุข"</p>
+      </div>
+      <div class="recite-box metta">
+        <h3 class="font-heading" style="margin-top:0;">💖 บทแผ่เมตตา</h3>
+        <p style="font-size:1.1rem;">สัพเพ สัตตา อะเวรา โหนตุ อัพยาปัชฌา โหนตุ อะนีฆา โหนตุ สุขี อัตตานัง ปะริหะรันตุ</p>
+        <p style="font-size:.85rem; font-style:italic; margin-bottom:0;">"ขอสัตว์ทั้งหลายจงเป็นสุข ปราศจากเวร ปราศจากทุกข์ภัย"</p>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  <div class="col-side">
+  <!-- Calendar card -->
+  <div class="neu-card" style="padding:24px; margin-bottom:24px;">
+    <div class="cal-head">
+      <button class="icon-btn" id="prevMonthBtn" aria-label="เดือนก่อนหน้า">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="cal-month">
+        <span style="display:flex;align-items:center;gap:6px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span id="monthLabel" class="font-heading"></span>
+        </span>
+        <button id="backToTodayBtn" class="btn-link" style="display:none;background:none;border:none;color:#7c3aed;text-decoration:underline;font-size:.75rem;cursor:pointer;min-height:36px;">กลับเดือนปัจจุบัน</button>
+      </div>
+      <button class="icon-btn" id="nextMonthBtn" aria-label="เดือนถัดไป">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div style="text-align:center; margin-bottom:16px;">
+      <div id="monthCountLabel" style="font-size:1.5rem; font-weight:700; color:#4c1d95; margin-bottom:8px;"></div>
+      <div class="progressbar-track neu-inset" style="height:12px;background:#ede4fd;" role="progressbar" id="monthProgressBar" aria-label="ความคืบหน้าของเดือนนี้" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progressbar-fill" id="monthProgressFill" style="width:0%;"></div>
+      </div>
+      <div id="monthProgressLabel" style="font-size:.85rem; font-weight:600; margin-top:4px; color:#7c3aed;"></div>
+    </div>
+
+    <div class="cal-grid" style="margin-bottom:8px;">
+      <div class="cal-dow">อา.</div><div class="cal-dow">จ.</div><div class="cal-dow">อ.</div>
+      <div class="cal-dow">พ.</div><div class="cal-dow">พฤ.</div><div class="cal-dow">ศ.</div><div class="cal-dow">ส.</div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <button class="btn btn-soft" id="shareMonthBtn" style="margin-top:14px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+      สร้างภาพสรุปเดือนนี้เพื่อแชร์
+    </button>
+  </div>
+
+  <!-- Stats card -->
+  <section class="neu-card" style="padding:24px; margin-bottom:24px;" aria-labelledby="statsTitle">
+    <h2 id="statsTitle" class="font-heading" style="margin:0 0 14px; color:#4c1d95; font-size:1.2rem; display:flex; align-items:center; gap:8px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      สถิติการสวดมนต์
+    </h2>
+    <div class="stats-grid" id="statsGrid"></div>
+    <div id="statsSince" class="stats-since"></div>
+    <div class="week-strip" id="weekStrip" role="list" aria-label="7 วันล่าสุด"></div>
+    <div id="statsMsg" class="stats-msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- Reminder & install -->
+  <div class="neu-card" id="reminderCard" style="padding:24px; margin-bottom:24px;">
+    <h2 class="font-heading" style="margin:0 0 12px;color:#4c1d95;font-size:1.25rem;">เตือนสวดมนต์ประจำวัน</h2>
+    <div class="switch-row">
+      <label for="remToggle" style="margin:0;">เปิดการเตือนในแอพ</label>
+      <input type="checkbox" id="remToggle" />
+    </div>
+    <div style="margin-bottom:14px;">
+      <label for="remTime">เวลาที่อยากสวด</label>
+      <input type="time" id="remTime" value="06:00" />
+    </div>
+    <div class="backup-grid">
+      <button class="btn btn-soft" id="remIcsBtn" type="button">ดาวน์โหลดไฟล์ปฏิทิน (.ics)</button>
+      <a class="btn btn-soft" id="remGcalLink" target="_blank" rel="noopener" href="#">เพิ่มลง Google Calendar</a>
+      <button class="btn btn-soft full" id="remNotifyBtn" type="button">อนุญาตการแจ้งเตือนของเบราว์เซอร์</button>
+    </div>
+    <p class="hint" style="margin:12px 0 0;">เว็บแอพส่งการเตือนตอนปิดแอพเองไม่ได้ ถ้าต้องการให้เตือนตรงเวลาแม้ปิดแอพ แนะนำให้เพิ่มเหตุการณ์ซ้ำรายวันลงปฏิทินในเครื่อง (2 ปุ่มด้านบน) ส่วนการเตือนในแอพจะขึ้นแถบแจ้งเมื่อเปิดแอพหลังถึงเวลาและวันนี้ยังไม่ได้สวด</p>
+    <div class="backup-status" id="remStatus" role="status" aria-live="polite"></div>
+    <div id="installRow" style="display:none; margin-top:16px;">
+      <button class="btn btn-primary" id="installBtn" type="button">ติดตั้งแอพลงหน้าจอหลัก</button>
+    </div>
+    <p class="hint" id="iosHint" style="display:none; margin:12px 0 0;">iPhone/iPad: แตะปุ่มแชร์ของ Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p>
+  </div>
+
+  <!-- Display & accessibility -->
+  <section class="neu-card" id="displayCard" style="padding:24px; margin-bottom:24px;" aria-labelledby="displayTitle">
+    <h2 id="displayTitle" class="font-heading" style="margin:0 0 12px; color:#4c1d95; font-size:1.2rem; display:flex; align-items:center; gap:8px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 3a9 9 0 0 1 0 18" /></svg>
+      การแสดงผลและการเข้าถึง
+    </h2>
+    <div style="margin-bottom:16px;">
+      <div id="fontLabel" style="font-weight:600;color:#5b21b6;margin-bottom:6px;">ขนาดตัวอักษร</div>
+      <div class="font-row" role="group" aria-labelledby="fontLabel">
+        <button class="btn btn-soft" id="fontDown2" type="button" aria-label="ลดขนาดตัวอักษร">A−</button>
+        <output id="fontValue" aria-live="polite">100%</output>
+        <button class="btn btn-soft" id="fontUp2" type="button" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+        <button class="btn btn-muted" id="fontReset" type="button">ค่าเริ่มต้น</button>
+      </div>
+    </div>
+    <div class="switch-row"><label for="hcToggle" style="margin:0;">โหมดความคมชัดสูง</label><input type="checkbox" id="hcToggle" /></div>
+    <div class="switch-row"><label for="rmToggle" style="margin:0;">ลดการเคลื่อนไหวและภาพ 3D</label><input type="checkbox" id="rmToggle" /></div>
+    <div class="switch-row"><label for="hapToggle" style="margin:0;">เปิดการสั่น (มือถือที่รองรับ)</label><input type="checkbox" id="hapToggle" /></div>
+    <p class="hint" style="margin:6px 0 0;">ค่าเริ่มต้นของความคมชัดสูงและการลดการเคลื่อนไหวจะตามการตั้งค่าของอุปกรณ์ ส่วนตัวอักษรขยายได้ถึง 175%</p>
+  </section>
+
+  <!-- Backup & restore -->
+  <section class="neu-card" style="padding:24px; margin-top:24px;" aria-labelledby="backupTitle">
+    <h2 id="backupTitle" class="font-heading" style="margin:0 0 6px; color:#4c1d95; font-size:1.2rem; display:flex; align-items:center; gap:8px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      สำรองข้อมูล
+    </h2>
+    <p style="margin:0 0 14px; font-size:.9rem; color:var(--color-muted-foreground); line-height:1.6;">
+      ข้อมูลเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น หากล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลอาจหาย
+      จึงมีสำรองอัตโนมัติ 5 สำเนา และส่งออกเป็นไฟล์เก็บไว้เองได้
+    </p>
+    <div id="backupInfo" class="backup-info"></div>
+    <div class="backup-grid">
+      <button class="btn btn-primary full" id="exportBtn" style="font-size:1rem;">ส่งออกไฟล์สำรอง (.json)</button>
+      <button class="btn btn-soft" id="copyBtn">คัดลอกข้อมูล</button>
+      <button class="btn btn-soft" id="importBtn">นำเข้าไฟล์สำรอง</button>
+      <button class="btn btn-muted full" id="restoreBtn">กู้คืนจากสำรองอัตโนมัติ</button>
+    </div>
+    <details id="pasteDetails" style="margin-top:14px;">
+      <summary style="cursor:pointer; color:#6d28d9; font-weight:600; min-height:32px;">วางข้อมูลสำรองเป็นข้อความ</summary>
+      <label for="pasteBox" class="sr-only">ข้อความข้อมูลสำรอง</label>
+      <textarea id="pasteBox" rows="4" placeholder='วางข้อมูลสำรอง {"app":"itipiso-chanting-counter", ...}' style="width:100%; margin-top:8px; padding:10px; border:2px solid var(--color-border); border-radius:10px; font-family:monospace; font-size:.8rem;"></textarea>
+      <button class="btn btn-soft" id="pasteImportBtn" style="margin-top:8px; width:100%;">นำเข้าจากข้อความ</button>
+    </details>
+    <p style="margin:12px 0 0; font-size:.8rem; color:var(--color-muted-foreground);">การนำเข้า/กู้คืนจะ "รวม" วันที่สวดเข้ากับข้อมูลปัจจุบัน ไม่ลบหรือเขียนทับของเดิม</p>
+    <div id="backupStatus" class="backup-status" role="status" aria-live="polite"></div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden />
+  </section>
+
+  </div>
+
+  <footer class="app-footer" style="text-align:center; margin-top:32px; color:#6d28d9; font-size:.9rem;">
+    <p>สวดมนต์ด้วยใจที่สงบและมีสติ 🙏</p>
+  </footer>
+</main>
+
+<!-- Onboarding -->
+<div class="popup-overlay" id="onboard" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+  <div class="neu-card ob-card">
+    <div id="obLang">
+      <h2 class="font-heading ob-title" id="obLangTitle" style="font-size:1.3rem;">เลือกภาษา · Choose language</h2>
+      <p class="ob-body" style="min-height:0;margin-bottom:16px;" lang="en">🙏 Itipiso Chanting Counter</p>
+      <button type="button" class="ob-lang-btn" data-pick="th" lang="th">ไทย</button>
+      <button type="button" class="ob-lang-btn" data-pick="en" lang="en">English</button>
+    </div>
+    <div id="obSteps" style="display:none;">
+      <div class="ob-icon" id="obIcon" aria-hidden="true"></div>
+      <h2 class="font-heading ob-title" id="obTitle"></h2>
+      <p class="ob-body" id="obBody"></p>
+      <div class="ob-dots" id="obDots" aria-hidden="true"></div>
+      <span class="sr-only" id="obStepLabel" role="status" aria-live="polite"></span>
+      <div class="ob-actions">
+        <button type="button" class="btn btn-muted" id="obSkip">ข้าม</button>
+        <button type="button" class="btn btn-primary" id="obNext">ถัดไป</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Share month card popup -->
+<div class="popup-overlay" id="shareOverlay" style="display:none;" role="dialog" aria-modal="true" aria-label="ภาพสรุปเดือน">
+  <div class="neu-card popup" style="max-height:92vh; overflow:auto;">
+    <img id="shareImg" class="share-img" alt="ภาพสรุปการสวดมนต์ประจำเดือน" />
+    <div class="backup-grid">
+      <button class="btn btn-primary full" id="shareNativeBtn" type="button">แชร์ภาพ</button>
+      <a class="btn btn-soft" id="shareDownloadLink" download="itipiso-month.png" href="#">บันทึกภาพ</a>
+      <button class="btn btn-muted" id="shareCloseBtn" type="button">ปิด</button>
+    </div>
+    <p class="hint" style="margin:10px 0 0;">ถ้าปุ่มบันทึกใช้ไม่ได้ ให้กดค้างที่รูปแล้วเลือกบันทึกรูปภาพ</p>
+  </div>
+</div>
+
+<!-- Reset confirm popup -->
+<div class="popup-overlay" id="resetConfirmOverlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="resetConfirmTitle">
+  <div class="neu-card popup">
+    <div class="emoji">⚠️</div>
+    <h2 id="resetConfirmTitle" class="font-heading" style="color:#4c1d95;">ยืนยันการเริ่มใหม่</h2>
+    <p style="color:#5b21b6; margin-bottom:24px;">คุณแน่ใจหรือไม่ว่าต้องการเริ่มนับใหม่?<br><span style="font-size:.85rem;color:#7c3aed;">การนับปัจจุบันจะถูกรีเซ็ต</span></p>
+    <div style="display:flex; gap:12px;">
+      <button class="btn btn-muted" style="flex:1;" id="cancelResetBtn">ยกเลิก</button>
+      <button class="btn btn-danger" style="flex:1;" id="confirmResetBtn">ยืนยัน เริ่มใหม่</button>
+    </div>
+  </div>
+</div>
+
+<!-- Month milestone popup -->
+<div class="popup-overlay" id="milestoneOverlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="milestoneTitle">
+  <div class="neu-card popup popup-bounce">
+    <div class="emoji" id="milestoneEmoji">⭐</div>
+    <h2 id="milestoneTitle" class="font-heading" style="color:#4c1d95;"></h2>
+    <p id="milestoneText" style="color:#5b21b6; font-size:1.1rem;"></p>
+    <div id="milestoneSub" style="color:#7c3aed;"></div>
+  </div>
+</div>
+
+<!-- Month complete popup -->
+<div class="popup-overlay" id="monthCompleteOverlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="monthCompleteTitle">
+  <div class="neu-card popup popup-pulse">
+    <div class="emoji">🎊🎉✨</div>
+    <h2 id="monthCompleteTitle" class="font-heading" style="color:#4c1d95;">สาธุการ!</h2>
+    <p style="color:#5b21b6; font-size:1.1rem;">คุณสวดมนต์ครบทุกวันในเดือนนี้แล้ว</p>
+    <p style="color:#6d28d9; margin-bottom:24px;">ความมุ่งมั่นและวินัยของคุณ<br/>เป็นที่น่าชื่นชม 🙏</p>
+    <div style="background:linear-gradient(90deg,#ede4fd,#d1fae5); border:2px solid #c4b5fd; border-radius:10px; padding:16px;">
+      <div id="monthCompleteCount" style="font-weight:700; color:#4c1d95; font-size:1.1rem;"></div>
+      <div id="monthCompleteName" style="font-size:.85rem; color:#6d28d9; margin-top:4px;"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+
+/* ======================= Three.js ambient light & shadow backdrop ======================= */
+const sceneState = { progress: 0, complete: false };
+
+function initBackground(THREE){
+  const canvas = document.getElementById('bg-canvas');
+  if(sceneState.reduce === undefined) sceneState.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let looping = false;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, window.innerWidth/window.innerHeight, 0.1, 100);
+  camera.position.set(0, 2.4, 7.5);
+  camera.lookAt(0, 0.6, 0);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'low-power' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  // Three-point + ambient lighting
+  scene.add(new THREE.AmbientLight(0xe9d8ff, 0.55));
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
+  keyLight.position.set(3,5,4);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024,1024);
+  keyLight.shadow.camera.near = 1;
+  keyLight.shadow.camera.far = 20;
+  keyLight.shadow.camera.left = -6; keyLight.shadow.camera.right = 6;
+  keyLight.shadow.camera.top = 6; keyLight.shadow.camera.bottom = -6;
+  keyLight.shadow.radius = 6;
+  keyLight.shadow.bias = -0.0015;
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xd9c8ff, 0.5);
+  fillLight.position.set(-4,2,-2);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.PointLight(0x8b5cf6, 1.2, 12, 2);
+  rimLight.position.set(0,1.5,-3);
+  scene.add(rimLight);
+
+  // Glowing orb representing the "light of the chant"
+  const orbGeo = new THREE.SphereGeometry(0.55, 48, 48);
+  const orbMat = new THREE.MeshStandardMaterial({ color:0x7c3aed, emissive:0x7c3aed, emissiveIntensity:0.6, roughness:0.25, metalness:0.1 });
+  const orb = new THREE.Mesh(orbGeo, orbMat);
+  orb.position.set(0,1.5,0);
+  orb.castShadow = true;
+  scene.add(orb);
+
+  const orbLight = new THREE.PointLight(0x7c3aed, 1.4, 8, 2);
+  orb.add(orbLight);
+
+  const rings = new THREE.Group();
+  for(let i=0;i<3;i++){
+    const ringGeo = new THREE.TorusGeometry(0.95 + i*0.28, 0.012, 8, 64);
+    const ringMat = new THREE.MeshStandardMaterial({ color:0xc4b5fd, emissive:0xc4b5fd, emissiveIntensity:0.35, roughness:0.4, transparent:true, opacity:0.55 - i*0.12 });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = Math.PI/2 + i*0.35;
+    rings.add(ring);
+  }
+  orb.add(rings);
+
+  const groundGeo = new THREE.CircleGeometry(6, 64);
+  const groundMat = new THREE.MeshStandardMaterial({ color:0xfaf5ff, roughness:0.9, metalness:0 });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI/2;
+  ground.position.y = -1.1;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  function handleResize(){
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  }
+  window.addEventListener('resize', handleResize);
+
+  const clock = new THREE.Clock();
+  const lowColor = new THREE.Color(0x7c3aed);
+  const midColor = new THREE.Color(0x4f46e5);
+  const highColor = new THREE.Color(0x059669);
+
+  function renderFrame(){
+    const t = clock.getElapsedTime();
+    const p = Math.max(0, Math.min(100, sceneState.progress)) / 100;
+
+    if(!sceneState.reduce){
+      orb.rotation.y = t * 0.25;
+      rings.rotation.z = t * 0.15;
+      orb.position.y = 1.5 + Math.sin(t*0.6)*0.08;
+      camera.position.x = Math.sin(t*0.05)*0.6;
+      camera.lookAt(0,0.6,0);
+    }
+
+    const blended = p < 0.5
+      ? lowColor.clone().lerp(midColor, p/0.5)
+      : midColor.clone().lerp(highColor, (p-0.5)/0.5);
+
+    orbMat.color.copy(blended);
+    orbMat.emissive.copy(blended);
+    orbMat.emissiveIntensity = 0.5 + p * (sceneState.complete ? 1.1 : 0.7);
+    orbLight.color.copy(blended);
+    orbLight.intensity = 1.1 + p*1.4;
+    rimLight.color.copy(blended);
+
+    renderer.render(scene, camera);
+    if(!sceneState.reduce) requestAnimationFrame(renderFrame); else looping = false;
+  }
+
+  sceneState.kick = ()=>{ if(!looping){ looping = true; renderFrame(); } };
+  sceneState.kick();
+}
+// The 3D backdrop is decorative and loaded AFTER the app starts: if the CDN is blocked or
+// WebGL is unavailable, the app keeps working and a soft CSS glow is shown instead.
+const THREE_URLS = [
+  'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+  'https://unpkg.com/three@0.160.0/build/three.module.js'
+];
+async function loadBackground(){
+  try{
+    let THREE = null;
+    for(const url of THREE_URLS){
+      try{ THREE = await import(url); break; }catch(e){ /* try next CDN */ }
+    }
+    if(!THREE) throw new Error('three.js could not be loaded');
+    initBackground(THREE);
+  }catch(e){
+    console.warn('3D background disabled:', e);
+    document.body.classList.add('no-3d');
+    const c = document.getElementById('bg-canvas'); if(c) c.style.display = 'none';
+  }
+}
+
+/* ======================= App state & logic ======================= */
+/* ===== BACKUP-CORE START (pure data logic, no DOM) ===== */
+const STORAGE_KEY = 'itipisoMonthlyData';
+const BACKUP_KEY = 'itipisoBackups';
+const LAST_EXPORT_KEY = 'itipisoLastExport';
+const MAX_SNAPSHOTS = 5;
+
+function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+
+// Keep only well-formed { 'YYYY-MM': { day: true } } entries (also blocks odd keys like __proto__)
+function sanitizeProgress(obj){
+  const clean = {};
+  if(!obj || typeof obj !== 'object' || Array.isArray(obj)) return clean;
+  for(const k of Object.keys(obj)){
+    if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(k)) continue;
+    const m = obj[k];
+    if(!m || typeof m !== 'object') continue;
+    for(const d of Object.keys(m)){
+      const n = Number(d);
+      if(Number.isInteger(n) && n >= 1 && n <= 31 && m[d]){
+        if(!clean[k]) clean[k] = {};
+        clean[k][n] = true;
+      }
+    }
+  }
+  return clean;
+}
+function countDays(p){ return Object.values(p).reduce((s,m)=> s + Object.keys(m).length, 0); }
+function mergeProgress(a, b){
+  const out = sanitizeProgress(a);
+  const add = sanitizeProgress(b);
+  for(const k of Object.keys(add)){ out[k] = Object.assign(out[k] || {}, add[k]); }
+  return out;
+}
+
+function readSnapshots(){
+  try{
+    const arr = JSON.parse(safeGet(BACKUP_KEY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+// Rolling auto-backup: newest first, max 5, never stores an empty state, skips duplicates
+function pushSnapshot(progress){
+  const data = sanitizeProgress(progress);
+  if(countDays(data) === 0) return;
+  const snaps = readSnapshots();
+  if(snaps.length && JSON.stringify(sanitizeProgress(snaps[0].monthlyProgress)) === JSON.stringify(data)) return;
+  snaps.unshift({ savedAt: new Date().toISOString(), monthlyProgress: data });
+  safeSet(BACKUP_KEY, JSON.stringify(snaps.slice(0, MAX_SNAPSHOTS)));
+}
+function snapshotUnion(){
+  return readSnapshots().reduce((acc, s)=> mergeProgress(acc, s.monthlyProgress), {});
+}
+
+function persistProgress(progress){
+  const data = sanitizeProgress(progress);
+  safeSet(STORAGE_KEY, JSON.stringify({ monthlyProgress: data }));
+  pushSnapshot(data);
+}
+// If the main record is missing/corrupt, recover from the newest auto-backups
+function loadProgress(){
+  const raw = safeGet(STORAGE_KEY);
+  if(raw){
+    try{ return { progress: sanitizeProgress(JSON.parse(raw).monthlyProgress), recovered:false }; }
+    catch(e){ /* fall through to recovery */ }
+  }
+  const rec = snapshotUnion();
+  if(countDays(rec) > 0){
+    safeSet(STORAGE_KEY, JSON.stringify({ monthlyProgress: rec }));
+    return { progress: rec, recovered:true };
+  }
+  return { progress: {}, recovered:false };
+}
+
+function buildBackup(progress){
+  return { app:'itipiso-chanting-counter', version:1, exportedAt:new Date().toISOString(), monthlyProgress: sanitizeProgress(progress) };
+}
+function parseBackupText(text){
+  let data;
+  try{ data = JSON.parse(text); }catch(e){ return { ok:false, error:'อ่านไฟล์ไม่ได้ (ไม่ใช่ JSON)' }; }
+  if(!data || typeof data !== 'object' || !data.monthlyProgress){ return { ok:false, error:'ไม่ใช่ไฟล์สำรองของแอพนี้' }; }
+  const progress = sanitizeProgress(data.monthlyProgress);
+  if(countDays(progress) === 0){ return { ok:false, error:'ไฟล์นี้ไม่มีข้อมูลวันที่สวด' }; }
+  return { ok:true, progress };
+}
+// ---- Stats: counts only days up to today (days ticked ahead of time are reported separately) ----
+function dayIndex(y,m,d){ return Math.floor(Date.UTC(y, m-1, d)/86400000); }
+function computeStats(progress, today){
+  const t = dayIndex(today.getFullYear(), today.getMonth()+1, today.getDate());
+  const p = sanitizeProgress(progress);
+  const set = new Set(); let future = 0;
+  for(const k of Object.keys(p)){
+    const y = Number(k.slice(0,4)), m = Number(k.slice(5,7));
+    for(const d of Object.keys(p[k])){
+      const dt = new Date(Date.UTC(y, m-1, Number(d)));
+      if(dt.getUTCMonth() !== m-1) continue;            // e.g. 30 Feb -> ignore
+      const idx = dayIndex(y, m, Number(d));
+      if(idx > t) future++; else set.add(idx);
+    }
+  }
+  const total = set.size;
+  const todayDone = set.has(t);
+  let current = 0, c = todayDone ? t : t-1;               // streak stays alive until today ends
+  while(set.has(c)){ current++; c--; }
+  let longest = 0, run = 0, prev = null;
+  for(const i of Array.from(set).sort((a,b)=>a-b)){
+    run = (prev !== null && i === prev+1) ? run+1 : 1;
+    if(run > longest) longest = run;
+    prev = i;
+  }
+  const firstIdx = total ? Math.min.apply(null, Array.from(set)) : null;
+  const sinceFirst = firstIdx === null ? 0 : t - firstIdx + 1;
+  const rate = sinceFirst ? Math.round(total / sinceFirst * 100) : 0;
+  const mk = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0');
+  let monthDone = 0;
+  Object.keys(p[mk] || {}).forEach(d => { if(Number(d) <= today.getDate()) monthDone++; });
+  const last7 = [];
+  for(let i=6; i>=0; i--){
+    const idx = t - i, dt = new Date(idx*86400000);
+    last7.push({ done:set.has(idx), dow:dt.getUTCDay(), day:dt.getUTCDate(), isToday:i===0 });
+  }
+  const goals = [3,7,14,21,30,49,100,365];
+  const nextGoal = goals.find(g => g > current) || null;
+  return { total, todayDone, current, longest, firstIdx, sinceFirst, rate, monthDone, monthElapsed: today.getDate(), last7, future, nextGoal };
+}
+
+// ---- Chant texts (verify against your own chanting book before publishing) ----
+const CHANTS = {
+  short: { title:'บทสวดอิติปิโส (บทย่อ — พุทธคุณ)', parts:[
+    { label:null, text:'อิติปิโส ภะคะวา อะระหัง สัมมาสัมพุทโธ วิชชาจะระณะสัมปันโน สุคะโต โลกะวิทู อนุตตะโร ปุริสะทัมมะสาระถิ สัตถา เทวะมนุสสานัง พุทโธ ภะคะวาติ' }
+  ]},
+  full: { title:'บทสวดอิติปิโส (บทเต็ม — พุทธคุณ ธรรมคุณ สังฆคุณ)', parts:[
+    { label:'พุทธคุณ', text:'อิติปิโส ภะคะวา อะระหัง สัมมาสัมพุทโธ วิชชาจะระณะสัมปันโน สุคะโต โลกะวิทู อนุตตะโร ปุริสะทัมมะสาระถิ สัตถา เทวะมนุสสานัง พุทโธ ภะคะวาติ' },
+    { label:'ธรรมคุณ', text:'สวากขาโต ภะคะวะตา ธัมโม สันทิฏฐิโก อะกาลิโก เอหิปัสสิโก โอปะนะยิโก ปัจจัตตัง เวทิตัพโพ วิญญูหีติ' },
+    { label:'สังฆคุณ', text:'สุปะฏิปันโน ภะคะวะโต สาวะกะสังโฆ อุชุปะฏิปันโน ภะคะวะโต สาวะกะสังโฆ ญายะปะฏิปันโน ภะคะวะโต สาวะกะสังโฆ สามีจิปะฏิปันโน ภะคะวะโต สาวะกะสังโฆ ยะทิทัง จัตตาริ ปุริสะยุคานิ อัฏฐะ ปุริสะปุคคะลา เอสะ ภะคะวะโต สาวะกะสังโฆ อาหุเนยโย ปาหุเนยโย ทักขิเณยโย อัญชะลีกะระณีโย อะนุตตะรัง ปุญญักเขตตัง โลกัสสาติ' }
+  ]}
+};
+
+// ---- Preferences & same-day session (so a half-finished round survives closing the page) ----
+const PREFS_KEY = 'itipisoPrefs';
+const SESSION_KEY = 'itipisoSession';
+function pad2(n){ return String(n).padStart(2,'0'); }
+function localDateStr(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+const FONT_STEPS = [100,115,130,150,175];
+function sanitizePrefs(o){
+  const p = { age:null, mode:'short', reminderOn:false, reminderTime:'06:00', dismissedDate:null, notifiedDate:null, lang:null, onboarded:false, fontScale:100, contrast:null, reduceMotion:null, haptics:true, openCards:{ stats:true, reminder:false, backup:false, display:false } };
+  if(o && typeof o === 'object'){
+    const a = Number(o.age);
+    if(Number.isInteger(a) && a >= 1 && a <= 120) p.age = a;
+    if(o.mode === 'full' || o.mode === 'short') p.mode = o.mode;
+    p.reminderOn = o.reminderOn === true;
+    if(typeof o.reminderTime === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(o.reminderTime)) p.reminderTime = o.reminderTime;
+    if(o.lang === 'th' || o.lang === 'en') p.lang = o.lang;
+    if(FONT_STEPS.indexOf(o.fontScale) > -1) p.fontScale = o.fontScale;
+    if(typeof o.contrast === 'boolean') p.contrast = o.contrast;
+    if(typeof o.reduceMotion === 'boolean') p.reduceMotion = o.reduceMotion;
+    if(o.haptics === false) p.haptics = false;
+    p.onboarded = o.onboarded === true;
+    if(o.openCards && typeof o.openCards === 'object') Object.keys(p.openCards).forEach(k => { if(typeof o.openCards[k] === 'boolean') p.openCards[k] = o.openCards[k]; });
+    ['dismissedDate','notifiedDate'].forEach(k => { if(typeof o[k] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o[k])) p[k] = o[k]; });
+  }
+  return p;
+}
+function loadPrefs(){
+  try{ return sanitizePrefs(JSON.parse(safeGet(PREFS_KEY) || 'null')); }catch(e){ return sanitizePrefs(null); }
+}
+function savePrefs(p){ safeSet(PREFS_KEY, JSON.stringify(sanitizePrefs(p))); }
+function sanitizeSession(o, todayStr){
+  if(!o || typeof o !== 'object' || o.date !== todayStr) return null;      // only today's session is restored
+  const t = Number(o.target), c = Number(o.count);
+  if(!Number.isInteger(t) || t < 1 || t > 120 || !Number.isInteger(c) || c < 0 || c > t) return null;
+  return { date: todayStr, target: t, count: c };
+}
+function loadSession(today){
+  try{ return sanitizeSession(JSON.parse(safeGet(SESSION_KEY) || 'null'), localDateStr(today)); }catch(e){ return null; }
+}
+function saveSession(s){ safeSet(SESSION_KEY, JSON.stringify(s)); }
+function clearSession(){ try{ localStorage.removeItem(SESSION_KEY); }catch(e){} }
+
+// ---- Reminder helpers ----
+function reminderDue(now, prefs, todayDone){
+  if(!prefs.reminderOn || todayDone) return false;
+  const m = /^(\d{2}):(\d{2})$/.exec(prefs.reminderTime || '');
+  if(!m) return false;
+  return now.getHours()*60 + now.getMinutes() >= Number(m[1])*60 + Number(m[2]);
+}
+function icsEscape(t){ return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'); }
+function foldIcsLine(line){                                   // RFC 5545: max 75 octets per line
+  const enc = new TextEncoder(); let out = '', cur = '', bytes = 0;
+  for(const ch of line){
+    const b = enc.encode(ch).length;
+    if(bytes + b > 75){ out += cur + '\r\n '; cur = ''; bytes = 1; }
+    cur += ch; bytes += b;
+  }
+  return out + cur;
+}
+function icsLocal(d, minutes){
+  return d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate()) + 'T' + pad2(Math.floor(minutes/60)) + pad2(minutes%60) + '00';
+}
+function nextReminderStart(timeStr, now){
+  const m = /^(\d{2}):(\d{2})$/.exec(timeStr);
+  const mins = Number(m[1])*60 + Number(m[2]);
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if(now.getHours()*60 + now.getMinutes() >= mins) day.setDate(day.getDate()+1);
+  return { day, mins, endMins: Math.min(mins + 15, 1439) };
+}
+const REMINDER_TITLE = 'ถึงเวลาสวดมนต์อิติปิโส';
+const REMINDER_DESC = 'สวดอิติปิโสตามอายุ แล้วเปิดแอพเพื่อนับรอบและติ๊กวันนี้';
+function buildIcs(timeStr, now, tx){
+  tx = tx || { title: REMINDER_TITLE, desc: REMINDER_DESC };
+  const r = nextReminderStart(timeStr, now);
+  const stamp = now.getUTCFullYear() + pad2(now.getUTCMonth()+1) + pad2(now.getUTCDate()) + 'T' + pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
+  const lines = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//itipiso-chanting-counter//TH','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:itipiso-daily-reminder@itipiso-chanting-counter',
+    'DTSTAMP:' + stamp,
+    'DTSTART:' + icsLocal(r.day, r.mins),
+    'DTEND:' + icsLocal(r.day, r.endMins),
+    'RRULE:FREQ=DAILY',
+    'SUMMARY:' + icsEscape(tx.title),
+    'DESCRIPTION:' + icsEscape(tx.desc),
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + icsEscape(tx.title),'TRIGGER:PT0M','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'
+  ];
+  return lines.map(foldIcsLine).join('\r\n') + '\r\n';
+}
+function buildGcalUrl(timeStr, now, tz, tx){
+  tx = tx || { title: REMINDER_TITLE, desc: REMINDER_DESC };
+  const r = nextReminderStart(timeStr, now);
+  const q = [
+    'action=TEMPLATE',
+    'text=' + encodeURIComponent(tx.title),
+    'details=' + encodeURIComponent(tx.desc),
+    'dates=' + icsLocal(r.day, r.mins) + '/' + icsLocal(r.day, r.endMins),
+    'recur=' + encodeURIComponent('RRULE:FREQ=DAILY')
+  ];
+  if(tz) q.push('ctz=' + encodeURIComponent(tz));
+  return 'https://calendar.google.com/calendar/render?' + q.join('&');
+}
+
+// ---- Month summary for the shareable card ----
+function monthSummary(progress, year, month, today){
+  const p = sanitizeProgress(progress);
+  const key = year + '-' + pad2(month);
+  const total = new Date(year, month, 0).getDate();
+  const m = p[key] || {};
+  const days = []; let done = 0, longest = 0, run = 0;
+  for(let d=1; d<=total; d++){
+    const v = !!m[d]; days.push(v);
+    if(v){ done++; run++; if(run > longest) longest = run; } else run = 0;
+  }
+  const isCurrent = today.getFullYear() === year && today.getMonth()+1 === month;
+  return { year, month, total, done, pct: Math.round(done/total*100), longest, days,
+           firstDow: new Date(year, month-1, 1).getDay(), isCurrent, todayDay: isCurrent ? today.getDate() : null };
+}
+/* ===== BACKUP-CORE END ===== */
+/* ===== i18n (Thai is the source language; English looks the Thai text up as a key) ===== */
+const EN = {
+ "🙏 นับบทสวดอิติปิโส": "🙏 Itipiso Chanting Counter",
+ "สวดตามอายุของคุณในแต่ละวัน": "One round for each year of your age, every day",
+ "สถิติการสวดมนต์": "Chanting stats",
+ "7 วันล่าสุด": "Last 7 days",
+ "เดือนก่อนหน้า": "Previous month",
+ "กลับเดือนปัจจุบัน": "Back to this month",
+ "เดือนถัดไป": "Next month",
+ "ความคืบหน้าของเดือนนี้": "This month’s progress",
+ "อา.": "Su",
+ "จ.": "Mo",
+ "อ.": "Tu",
+ "พ.": "We",
+ "พฤ.": "Th",
+ "ศ.": "Fr",
+ "ส.": "Sa",
+ "สร้างภาพสรุปเดือนนี้เพื่อแชร์": "Create a monthly summary image to share",
+ "ถึงเวลาสวดมนต์แล้ว วันนี้ยังไม่ได้สวด": "Time to chant — you haven’t chanted today",
+ "ปิดการเตือนวันนี้": "Dismiss today’s reminder",
+ "ปิด": "Close",
+ "เริ่มต้นสวดมนต์": "Start chanting",
+ "กรอกอายุของคุณ": "Enter your age",
+ "เช่น 25": "e.g. 25",
+ "จะสวด 0 รอบตามอายุของคุณ": "You will chant 0 rounds (one per year of age)",
+ "จะสวด {n} รอบตามอายุของคุณ": "You will chant {n} round(s) (one per year of age)",
+ "เลือกบทสวด": "Choose a chant",
+ "บทย่อ": "Short",
+ "พุทธคุณ": "Buddhaguṇa",
+ "บทเต็ม": "Full",
+ "พุทธ ธรรม สังฆคุณ": "Buddha · Dhamma · Saṅgha",
+ "เริ่มสวดมนต์": "Begin chanting",
+ "🎉 สาธุ! 🎉": "🎉 Sādhu! 🎉",
+ "สวดครบแล้ววันนี้!": "Today’s chanting is complete!",
+ "รอบที่สวดแล้ว": "rounds chanted",
+ "ความคืบหน้าของรอบสวดวันนี้": "Today’s chanting progress",
+ "สวดครบ 1 รอบ": "Completed 1 round",
+ "สวดครบแล้ว!": "Completed!",
+ "เริ่มใหม่": "Restart",
+ "เปลี่ยนอายุ": "Change age",
+ "✓ วันนี้สวดครบแล้ว": "✓ Today’s chanting is complete",
+ "💧 บทกรวดน้ำ": "💧 Dedication of merit",
+ "อิทัง เม ญาตีนัง โหตุ สุขิตา โหนตุ ญาตะโย": "Idaṃ me ñātīnaṃ hotu, sukhitā hontu ñātayo.",
+ "\"ขออานิสงส์นี้จงสำเร็จแก่ญาติทั้งหลาย ขอญาติทั้งหลายจงเป็นสุข\"": "“May this merit reach my relatives; may my relatives be happy.”",
+ "💖 บทแผ่เมตตา": "💖 Loving-kindness",
+ "สัพเพ สัตตา อะเวรา โหนตุ อัพยาปัชฌา โหนตุ อะนีฆา โหนตุ สุขี อัตตานัง ปะริหะรันตุ": "Sabbe sattā averā hontu, abyāpajjhā hontu, anīghā hontu, sukhī attānaṃ pariharantu.",
+ "\"ขอสัตว์ทั้งหลายจงเป็นสุข ปราศจากเวร ปราศจากทุกข์ภัย\"": "“May all beings be happy, free from enmity, free from suffering and danger.”",
+ "เตือนสวดมนต์ประจำวัน": "Daily chanting reminder",
+ "เปิดการเตือนในแอพ": "Enable in-app reminder",
+ "เวลาที่อยากสวด": "Preferred time",
+ "ดาวน์โหลดไฟล์ปฏิทิน (.ics)": "Download calendar file (.ics)",
+ "เพิ่มลง Google Calendar": "Add to Google Calendar",
+ "อนุญาตการแจ้งเตือนของเบราว์เซอร์": "Allow browser notifications",
+ "เว็บแอพส่งการเตือนตอนปิดแอพเองไม่ได้ ถ้าต้องการให้เตือนตรงเวลาแม้ปิดแอพ แนะนำให้เพิ่มเหตุการณ์ซ้ำรายวันลงปฏิทินในเครื่อง (2 ปุ่มด้านบน) ส่วนการเตือนในแอพจะขึ้นแถบแจ้งเมื่อเปิดแอพหลังถึงเวลาและวันนี้ยังไม่ได้สวด": "A web app cannot send reminders while it is closed. For on-time reminders even when the app is closed, add a daily recurring event to your calendar (the two buttons above). The in-app reminder shows a banner when you open the app after the set time and haven’t chanted today.",
+ "ติดตั้งแอพลงหน้าจอหลัก": "Install to home screen",
+ "iPhone/iPad: แตะปุ่มแชร์ของ Safari แล้วเลือก \"เพิ่มไปยังหน้าจอโฮม\"": "iPhone/iPad: tap Safari’s Share button, then choose “Add to Home Screen”.",
+ "สำรองข้อมูล": "Backup",
+ "ข้อมูลเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น หากล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลอาจหาย จึงมีสำรองอัตโนมัติ 5 สำเนา และส่งออกเป็นไฟล์เก็บไว้เองได้": "Your data is stored only in this browser. If you clear browser data or switch devices it may be lost, so the app keeps 5 automatic copies and you can also export a file of your own.",
+ "ส่งออกไฟล์สำรอง (.json)": "Export backup file (.json)",
+ "คัดลอกข้อมูล": "Copy data",
+ "นำเข้าไฟล์สำรอง": "Import backup file",
+ "กู้คืนจากสำรองอัตโนมัติ": "Restore from automatic backup",
+ "วางข้อมูลสำรองเป็นข้อความ": "Paste backup as text",
+ "ข้อความข้อมูลสำรอง": "Backup text",
+ "วางข้อมูลสำรอง {\"app\":\"itipiso-chanting-counter\", ...}": "Paste backup {\"app\":\"itipiso-chanting-counter\", ...}",
+ "นำเข้าจากข้อความ": "Import from text",
+ "การนำเข้า/กู้คืนจะ \"รวม\" วันที่สวดเข้ากับข้อมูลปัจจุบัน ไม่ลบหรือเขียนทับของเดิม": "Import/restore “merges” chanted days into your current data; nothing is deleted or overwritten.",
+ "สวดมนต์ด้วยใจที่สงบและมีสติ 🙏": "Chant with a calm and mindful heart 🙏",
+ "ภาพสรุปเดือน": "Monthly summary image",
+ "ภาพสรุปการสวดมนต์ประจำเดือน": "Monthly chanting summary image",
+ "แชร์ภาพ": "Share image",
+ "บันทึกภาพ": "Save image",
+ "ถ้าปุ่มบันทึกใช้ไม่ได้ ให้กดค้างที่รูปแล้วเลือกบันทึกรูปภาพ": "If the Save button doesn’t work, long-press the image and choose Save Image.",
+ "ยืนยันการเริ่มใหม่": "Confirm restart",
+ "คุณแน่ใจหรือไม่ว่าต้องการเริ่มนับใหม่?": "Are you sure you want to start counting again?",
+ "การนับปัจจุบันจะถูกรีเซ็ต": "The current count will be reset",
+ "ยกเลิก": "Cancel",
+ "ยืนยัน เริ่มใหม่": "Yes, restart",
+ "สาธุการ!": "Sādhu!",
+ "คุณสวดมนต์ครบทุกวันในเดือนนี้แล้ว": "You chanted every day this month",
+ "ความมุ่งมั่นและวินัยของคุณ": "Your dedication and discipline",
+ "เป็นที่น่าชื่นชม 🙏": "are admirable 🙏",
+ "วิธีใช้": "How to use",
+ "ถัดไป": "Next",
+ "ข้าม": "Skip",
+ "เริ่มใช้งาน": "Get started",
+ "ขั้นที่ {n} จาก {m}": "Step {n} of {m}",
+ "กรอกอายุ": "Enter your age",
+ "จำนวนรอบที่สวดเท่ากับอายุของคุณ เช่น อายุ 25 ก็สวด 25 รอบต่อวัน": "You chant one round for each year of your age — for example, age 25 means 25 rounds a day.",
+ "สวดจบแล้วกดนับ": "Tap after each round",
+ "สวดอิติปิโสหนึ่งรอบ แล้วกด \"สวดครบ 1 รอบ\" ทำซ้ำจนครบ มือถือจะสั่นเมื่อถึงช่วงสำคัญ": "Chant Itipiso once, then tap “Completed 1 round”. Repeat until you reach your age. Your phone vibrates at key moments.",
+ "ปฏิทินและสถิติ": "Calendar & stats",
+ "เมื่อสวดครบ วันนี้จะถูกติ๊กในปฏิทินให้เอง ดูสถิติต่อเนื่อง ตั้งเตือน และสำรองข้อมูลได้ด้านล่าง": "When you finish, today is ticked in the calendar automatically. Below you can see your streak, set a reminder and back up your data.",
+ "อ่านไฟล์ไม่ได้ (ไม่ใช่ JSON)": "Cannot read the file (not JSON)",
+ "ไม่ใช่ไฟล์สำรองของแอพนี้": "Not a backup file of this app",
+ "ไฟล์นี้ไม่มีข้อมูลวันที่สวด": "This file has no chanting data",
+ "บทสวดอิติปิโส (บทย่อ — พุทธคุณ)": "Itipiso chant (short — Buddhaguṇa)",
+ "บทสวดอิติปิโส (บทเต็ม — พุทธคุณ ธรรมคุณ สังฆคุณ)": "Itipiso chant (full — Buddha, Dhamma, Saṅgha)",
+ "ธรรมคุณ": "Dhammaguṇa",
+ "สังฆคุณ": "Saṅghaguṇa",
+ "ถึงเวลาสวดมนต์อิติปิโส": "Time for Itipiso chanting",
+ "สวดอิติปิโสตามอายุ แล้วเปิดแอพเพื่อนับรอบและติ๊กวันนี้": "Chant one round per year of your age, then open the app to count and tick today.",
+ "สวดแล้วทั้งหมด": "Total days chanted",
+ "ต่อเนื่องตอนนี้": "Current streak",
+ "ต่อเนื่องสูงสุด": "Longest streak",
+ "เดือนนี้ (ถึงวันนี้)": "This month (so far)",
+ "ยังไม่มีวันที่สวดที่บันทึกไว้": "No chanted days recorded yet",
+ "เริ่มสวดครั้งแรก {first} · ผ่านมา {since} · สวดไป {total} ({rate}%)": "First chanted {first} · {since} ago · chanted {total} ({rate}%)",
+ " · ติ๊กล่วงหน้า {n} (ยังไม่นับในสถิติ)": " · {n} ticked in advance (not counted in stats)",
+ "วันนี้": "Today",
+ "วัน{d}": "{d}",
+ "สวดแล้ว": "chanted",
+ "ยังไม่สวด": "not chanted",
+ "เริ่มสวดวันนี้ เพื่อนับวันแรกของคุณ": "Chant today to count your first day",
+ "วันนี้สวดแล้ว เริ่มต้นได้ดีมาก": "Chanted today — a great start",
+ "สวดต่อเนื่อง {n} แล้ว ขอให้รักษาความสม่ำเสมอนี้ไว้": "Chanting {n} in a row — keep up the consistency",
+ "วันนี้ยังไม่ได้สวด — สวดวันนี้เพื่อรักษาสถิติต่อเนื่อง {n}": "You haven’t chanted today — chant to keep your {n} streak going",
+ "ขาดช่วงไปแล้ว เริ่มนับใหม่วันนี้ได้เลย (สถิติสูงสุด {n} ยังอยู่ครบ)": "The streak was broken — start again today (your longest streak of {n} is safe)",
+ " · เป้าหมายถัดไป: ต่อเนื่อง {a} (อีก {b})": " · Next goal: {a} in a row ({b} to go)",
+ "{a}/{b} วัน": "{a}/{b} days",
+ "{p}% ของเดือน": "{p}% of the month",
+ "วันที่ {d} สวดแล้ว": "Day {d}, chanted",
+ "วันที่ {d} วันนี้ ยังไม่สวด": "Day {d}, today, not chanted",
+ "วันที่ {d} ยังไม่สวด": "Day {d}, not chanted",
+ "ใกล้ถึงเป้าแล้ว!": "Almost there!",
+ "ครึ่งทางแล้ว!": "Halfway there!",
+ "เริ่มต้นได้ดี!": "Great start!",
+ "สวดมนต์ไปแล้ว {m}% ของเดือนนี้": "You’ve chanted {m}% of this month",
+ "อีกนิดเดียวครบแล้ว! 🔥": "Just a little more! 🔥",
+ "สู้ต่อไป! คุณทำได้! 💫": "Keep going! You can do it! 💫",
+ "เริ่มต้นที่ดี! ทำต่อไปเรื่อยๆ ✨": "A good start! Keep it up ✨",
+ "ครบ {a}/{a} วัน": "All {a}/{a} days",
+ "เดือน{m}": "{m}",
+ "🎉🎊 เกือบถึงเป้าหมายแล้ว! 🎊🎉": "🎉🎊 Almost at your goal! 🎊🎉",
+ "💪✨ ครึ่งทางแล้ว! สู้ต่อ! ✨💪": "💪✨ Halfway! Keep going! ✨💪",
+ "⭐🌟 เริ่มได้ดีมาก! 🌟⭐": "⭐🌟 A great start! 🌟⭐",
+ "{p}% เสร็จสมบูรณ์": "{p}% complete",
+ "ข้อมูลทั้งหมด: <strong>{n}</strong> วันที่สวด": "Total data: <strong>{n}</strong> chanted days",
+ "สำรองอัตโนมัติ: <strong>{n}</strong> สำเนา": "Automatic backups: <strong>{n}</strong> copies",
+ " · ล่าสุด {d}": " · latest {d}",
+ "ส่งออกไฟล์ล่าสุด: {d}": "Last file export: {d}",
+ "ยังไม่เคย": "never",
+ "แนะนำให้ส่งออกไฟล์สำรองเก็บไว้นอกเครื่อง (ยังไม่ได้ส่งออกใน 7 วันที่ผ่านมา)": "We recommend exporting a backup file and keeping it off this device (no export in the last 7 days)",
+ "{label}: เพิ่ม {a} วัน (รวมทั้งหมด {b} วัน) — ข้อมูลเดิมไม่ถูกลบ": "{label}: added {a} days (total {b} days) — existing data was not deleted",
+ "นำเข้าไฟล์สำรองสำเร็จ": "Backup file imported",
+ "นำเข้าจากข้อความสำเร็จ": "Imported from text",
+ "สั่งดาวน์โหลดไฟล์สำรองแล้ว (itipiso-backup-{s}.json) — หากไม่มีไฟล์ขึ้น ให้ใช้ปุ่ม \"คัดลอกข้อมูล\" แทน": "Download started (itipiso-backup-{s}.json) — if no file appears, use the “Copy data” button instead",
+ "คัดลอกข้อมูลสำรองแล้ว — นำไปวางเก็บใน Notes / LINE Keep / อีเมลถึงตัวเองได้": "Backup copied — paste it into Notes / LINE Keep / an email to yourself",
+ "คัดลอกอัตโนมัติไม่ได้ — ข้อมูลถูกใส่ในช่องด้านล่างแล้ว ให้กดเลือกทั้งหมดแล้วคัดลอกเอง": "Automatic copy failed — the data was placed in the box below; select all and copy it yourself",
+ "ไฟล์ใหญ่ผิดปกติ (เกิน 1 MB) ไม่ใช่ไฟล์สำรองของแอพนี้": "The file is unusually large (over 1 MB) — not a backup of this app",
+ "ยังไม่มีสำเนาสำรองอัตโนมัติให้กู้คืน": "No automatic backup to restore yet",
+ "พบข้อมูลหลักหาย/เสียหาย จึงกู้คืนจากสำรองอัตโนมัติให้แล้ว": "Main data was missing or corrupted, so it was restored from an automatic backup",
+ "เปิดการเตือนในแอพแล้ว": "In-app reminder is on",
+ "ปิดการเตือนในแอพแล้ว": "In-app reminder is off",
+ "สร้างไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มเหตุการณ์ซ้ำรายวัน (ถ้าไม่มีไฟล์ขึ้นให้ใช้ปุ่ม Google Calendar)": "Calendar file created. Open it to add a daily recurring event (if no file appears, use the Google Calendar button)",
+ "สร้างไฟล์ไม่สำเร็จ ลองใช้ปุ่ม Google Calendar แทน": "Could not create the file. Try the Google Calendar button instead",
+ "เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน": "This browser doesn’t support notifications",
+ "อนุญาตแล้ว จะแจ้งเตือนเมื่อแอพเปิดอยู่และถึงเวลา": "Allowed — you’ll be notified when the app is open at the set time",
+ "ยังไม่ได้รับอนุญาตการแจ้งเตือน": "Notifications are not allowed yet",
+ "ขออนุญาตการแจ้งเตือนไม่สำเร็จ": "Could not request notification permission",
+ "สวดอิติปิโสประจำเดือน": "Monthly Itipiso Chanting",
+ "วันที่สวดครบ · {p}%": "Days completed · {p}%",
+ "ต่อเนื่องยาวที่สุด {n}": "Longest streak: {n}",
+ "นับรอบสวดอิติปิโสตามอายุ": "Itipiso chanting counted by age",
+ "สรุปการสวดอิติปิโส": "Itipiso chanting summary",
+ "สรุปการสวดอิติปิโสประจำเดือนของฉัน": "My monthly Itipiso chanting summary",
+ "อิติปิโส ภะคะวา อะระหัง สัมมาสัมพุทโธ วิชชาจะระณะสัมปันโน สุคะโต โลกะวิทู อนุตตะโร ปุริสะทัมมะสาระถิ สัตถา เทวะมนุสสานัง พุทโธ ภะคะวาติ": "Iti pi so bhagavā arahaṃ sammāsambuddho, vijjācaraṇasampanno sugato lokavidū, anuttaro purisadammasārathi satthā devamanussānaṃ buddho bhagavāti.",
+ "สวากขาโต ภะคะวะตา ธัมโม สันทิฏฐิโก อะกาลิโก เอหิปัสสิโก โอปะนะยิโก ปัจจัตตัง เวทิตัพโพ วิญญูหีติ": "Svākkhāto bhagavatā dhammo, sandiṭṭhiko akāliko ehipassiko opanayiko, paccattaṃ veditabbo viññūhīti.",
+ "สุปะฏิปันโน ภะคะวะโต สาวะกะสังโฆ อุชุปะฏิปันโน ภะคะวะโต สาวะกะสังโฆ ญายะปะฏิปันโน ภะคะวะโต สาวะกะสังโฆ สามีจิปะฏิปันโน ภะคะวะโต สาวะกะสังโฆ ยะทิทัง จัตตาริ ปุริสะยุคานิ อัฏฐะ ปุริสะปุคคะลา เอสะ ภะคะวะโต สาวะกะสังโฆ อาหุเนยโย ปาหุเนยโย ทักขิเณยโย อัญชะลีกะระณีโย อะนุตตะรัง ปุญญักเขตตัง โลกัสสาติ": "Supaṭipanno bhagavato sāvakasaṅgho, ujupaṭipanno bhagavato sāvakasaṅgho, ñāyapaṭipanno bhagavato sāvakasaṅgho, sāmīcipaṭipanno bhagavato sāvakasaṅgho, yadidaṃ cattāri purisayugāni aṭṭha purisapuggalā, esa bhagavato sāvakasaṅgho, āhuneyyo pāhuneyyo dakkhiṇeyyo añjalikaraṇīyo, anuttaraṃ puññakkhettaṃ lokassāti."
+};
+Object.assign(EN, {
+  'ข้ามไปเนื้อหาหลัก':'Skip to main content','ขนาดตัวอักษร':'Text size','ลดขนาดตัวอักษร':'Decrease text size','เพิ่มขนาดตัวอักษร':'Increase text size','ค่าเริ่มต้น':'Reset',
+  'การแสดงผลและการเข้าถึง':'Display & accessibility','โหมดความคมชัดสูง':'High-contrast mode','ลดการเคลื่อนไหวและภาพ 3D':'Reduce motion & 3D animation',
+  'เปิดการสั่น (มือถือที่รองรับ)':'Vibration (on supported phones)',
+  'ค่าเริ่มต้นของความคมชัดสูงและการลดการเคลื่อนไหวจะตามการตั้งค่าของอุปกรณ์ ส่วนตัวอักษรขยายได้ถึง 175%':'High contrast and reduced motion follow your device settings by default. Text can be enlarged up to 175%.',
+  'สวดแล้ว {a} จาก {b} รอบ':'{a} of {b} rounds chanted'
+});
+let lang = 'th';
+const MONTHS = {
+  th:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],
+  en:['January','February','March','April','May','June','July','August','September','October','November','December']
+};
+const DOWS = { th:['อา','จ','อ','พ','พฤ','ศ','ส'], en:['Su','Mo','Tu','We','Th','Fr','Sa'] };
+function t(th, vars){
+  let out = (lang === 'en' && Object.prototype.hasOwnProperty.call(EN, th)) ? EN[th] : th;
+  if(vars) out = out.replace(/\{(\w+)\}/g, (m,k)=> (k in vars) ? vars[k] : m);
+  return out;
+}
+function nd(n){ return lang === 'en' ? (n + (n === 1 ? ' day' : ' days')) : (n + ' วัน'); }
+function yearLabel(y){ return lang === 'en' ? y : y + 543; }
+function locale(){ return lang === 'en' ? 'en-GB' : 'th-TH'; }
+function remTexts(){ return { title: t(REMINDER_TITLE), desc: t(REMINDER_DESC) }; }
+function walkI18n(){
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = []; while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n=>{
+    const pt = n.parentNode && n.parentNode.tagName;
+    if(pt === 'SCRIPT' || pt === 'STYLE') return;
+    if(n.__th === undefined){
+      const key = n.nodeValue.replace(/\s+/g,' ').trim();
+      if(!key || !Object.prototype.hasOwnProperty.call(EN, key)) return;
+      n.__th = n.nodeValue; n.__key = key;
+    }
+    const lead = n.__th.match(/^\s*/)[0], trail = n.__th.match(/\s*$/)[0];
+    n.nodeValue = lang === 'en' ? lead + EN[n.__key] + trail : n.__th;
+  });
+  document.querySelectorAll('[aria-label],[placeholder],[alt],[title]').forEach(el=>{
+    ['aria-label','placeholder','alt','title'].forEach(a=>{
+      if(!el.hasAttribute(a)) return;
+      el.__thA = el.__thA || {};
+      if(el.__thA[a] === undefined){
+        const key = el.getAttribute(a).replace(/\s+/g,' ').trim();
+        if(!Object.prototype.hasOwnProperty.call(EN, key)) return;
+        el.__thA[a] = el.getAttribute(a); el.__thA[a + '#k'] = key;
+      }
+      el.setAttribute(a, lang === 'en' ? EN[el.__thA[a + '#k']] : el.__thA[a]);
+    });
+  });
+  document.title = lang === 'en' ? 'Itipiso Chanting Counter' : 'นับบทสวดอิติปิโส';
+  document.documentElement.lang = lang;
+}
+
+
+let monthlyProgress = {};
+let selectedMonth = new Date();
+let targetRounds = 0;
+let currentCount = 0;
+let started = false;
+let lastMilestone = 0;
+let lastMonthMilestone = {};
+
+
+function loadData(){
+  const r = loadProgress();
+  monthlyProgress = r.progress;
+  return r.recovered;
+}
+function saveData(){
+  persistProgress(monthlyProgress);
+  renderBackupInfo();
+}
+
+function getMonthKey(d){ d = d || selectedMonth; return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
+function getDaysInMonth(d){ d = d || selectedMonth; return new Date(d.getFullYear(), d.getMonth()+1, 0).getDate(); }
+function getFirstDayOfMonth(d){ d = d || selectedMonth; return new Date(d.getFullYear(), d.getMonth(), 1).getDay(); }
+function getCurrentDay(){ return new Date().getDate(); }
+function getMonthName(d){ d = d || selectedMonth; return MONTHS[lang][d.getMonth()]; }
+function isCurrentMonth(){
+  const now = new Date();
+  return selectedMonth.getMonth()===now.getMonth() && selectedMonth.getFullYear()===now.getFullYear();
+}
+function getCurrentMonthProgress(){ return monthlyProgress[getMonthKey(selectedMonth)] || {}; }
+function getCompletedDaysCount(){ return Object.keys(getCurrentMonthProgress()).length; }
+function getMonthProgressPercent(){ return (getCompletedDaysCount() / getDaysInMonth(selectedMonth)) * 100; }
+
+function vibrate(pattern){ if(prefs.haptics !== false && navigator.vibrate) navigator.vibrate(pattern); }
+
+/* ----- DOM refs ----- */
+const monthLabel = document.getElementById('monthLabel');
+const backToTodayBtn = document.getElementById('backToTodayBtn');
+const monthCountLabel = document.getElementById('monthCountLabel');
+const monthProgressFill = document.getElementById('monthProgressFill');
+const monthProgressBar = document.getElementById('monthProgressBar');
+const monthProgressLabel = document.getElementById('monthProgressLabel');
+const calGrid = document.getElementById('calGrid');
+
+const startScreen = document.getElementById('startScreen');
+const chantScreen = document.getElementById('chantScreen');
+const ageInput = document.getElementById('ageInput');
+const ageHint = document.getElementById('ageHint');
+const startBtn = document.getElementById('startBtn');
+
+const currentCountLabel = document.getElementById('currentCountLabel');
+const targetRoundsLabel = document.getElementById('targetRoundsLabel');
+const progressFill = document.getElementById('progressFill');
+const progressBarTrack = document.getElementById('progressBarTrack');
+const progressPercentLabel = document.getElementById('progressPercentLabel');
+const progressStatusLabel = document.getElementById('progressStatusLabel');
+const chantBtn = document.getElementById('chantBtn');
+const resetBtn = document.getElementById('resetBtn');
+const newSessionBtn = document.getElementById('newSessionBtn');
+const dailyCelebration = document.getElementById('dailyCelebration');
+const afterCompleteBox = document.getElementById('afterCompleteBox');
+
+const resetConfirmOverlay = document.getElementById('resetConfirmOverlay');
+const cancelResetBtn = document.getElementById('cancelResetBtn');
+const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+const milestoneOverlay = document.getElementById('milestoneOverlay');
+const milestoneEmoji = document.getElementById('milestoneEmoji');
+const milestoneTitle = document.getElementById('milestoneTitle');
+const milestoneText = document.getElementById('milestoneText');
+const milestoneSub = document.getElementById('milestoneSub');
+
+const monthCompleteOverlay = document.getElementById('monthCompleteOverlay');
+const monthCompleteCount = document.getElementById('monthCompleteCount');
+const monthCompleteName = document.getElementById('monthCompleteName');
+
+/* ----- Stats rendering ----- */
+function renderStats(){
+  const st = computeStats(monthlyProgress, new Date());
+  const tile = (num, unit, label) => '<div class="stat-tile"><div class="stat-num">' + num + '<span class="stat-unit"> ' + unit + '</span></div><div class="stat-label">' + label + '</div></div>';
+  document.getElementById('statsGrid').innerHTML =
+    tile(st.total, nd(st.total).replace(/^\d+ /,''), t('สวดแล้วทั้งหมด')) +
+    tile(st.current, nd(st.current).replace(/^\d+ /,''), t('ต่อเนื่องตอนนี้')) +
+    tile(st.longest, nd(st.longest).replace(/^\d+ /,''), t('ต่อเนื่องสูงสุด')) +
+    tile(st.monthDone + '/' + st.monthElapsed, nd(2).replace(/^\d+ /,''), t('เดือนนี้ (ถึงวันนี้)'));
+
+  let since = t('ยังไม่มีวันที่สวดที่บันทึกไว้');
+  if(st.firstIdx !== null){
+    const first = new Date(st.firstIdx * 86400000).toLocaleDateString(locale(), { dateStyle:'long', timeZone:'UTC' });
+    since = t('เริ่มสวดครั้งแรก {first} · ผ่านมา {since} · สวดไป {total} ({rate}%)', { first:first, since:nd(st.sinceFirst), total:nd(st.total), rate:st.rate });
+  }
+  if(st.future > 0){ since += t(' · ติ๊กล่วงหน้า {n} (ยังไม่นับในสถิติ)', { n:nd(st.future) }); }
+  document.getElementById('statsSince').textContent = since;
+
+  document.getElementById('weekStrip').innerHTML = st.last7.map(d =>
+    '<div class="week-item" role="listitem" aria-label="' + (d.isToday ? t('วันนี้') : t('วัน{d}', { d:DOWS[lang][d.dow] })) + ' ' + d.day + ' ' + (d.done ? t('สวดแล้ว') : t('ยังไม่สวด')) + '">' +
+      '<span class="week-dow">' + DOWS[lang][d.dow] + '</span>' +
+      '<span class="week-dot' + (d.done ? ' done' : '') + (d.isToday ? ' today' : '') + '">' +
+        (d.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : d.day) +
+      '</span></div>').join('');
+
+  let msg;
+  if(st.total === 0) msg = t('เริ่มสวดวันนี้ เพื่อนับวันแรกของคุณ');
+  else if(st.todayDone) msg = st.current <= 1 ? t('วันนี้สวดแล้ว เริ่มต้นได้ดีมาก') : t('สวดต่อเนื่อง {n} แล้ว ขอให้รักษาความสม่ำเสมอนี้ไว้', { n:nd(st.current) });
+  else if(st.current > 0) msg = t('วันนี้ยังไม่ได้สวด — สวดวันนี้เพื่อรักษาสถิติต่อเนื่อง {n}', { n:nd(st.current) });
+  else msg = t('ขาดช่วงไปแล้ว เริ่มนับใหม่วันนี้ได้เลย (สถิติสูงสุด {n} ยังอยู่ครบ)', { n:nd(st.longest) });
+  if(st.nextGoal && st.total > 0){ msg += t(' · เป้าหมายถัดไป: ต่อเนื่อง {a} (อีก {b})', { a:nd(st.nextGoal), b:nd(st.nextGoal - st.current) }); }
+  document.getElementById('statsMsg').textContent = msg;
+}
+
+/* ----- Rendering ----- */
+function renderMonthHeader(){
+  monthLabel.textContent = getMonthName(selectedMonth) + ' ' + yearLabel(selectedMonth.getFullYear());
+  backToTodayBtn.style.display = isCurrentMonth() ? 'none' : 'inline-block';
+
+  const completed = getCompletedDaysCount();
+  const total = getDaysInMonth(selectedMonth);
+  monthCountLabel.textContent = t('{a}/{b} วัน', { a:completed, b:total });
+
+  const pct = getMonthProgressPercent();
+  monthProgressFill.style.width = pct + '%';
+  monthProgressBar.setAttribute('aria-valuenow', Math.round(pct));
+  let grad = 'linear-gradient(90deg,#a78bfa,#7c3aed)';
+  let labelColor = '#7c3aed';
+  if(pct >= 80){ grad='linear-gradient(90deg,#34d399,#059669)'; labelColor='#059669'; }
+  else if(pct >= 50){ grad='linear-gradient(90deg,#818cf8,#7c3aed)'; labelColor='#4f46e5'; }
+  else if(pct >= 30){ grad='linear-gradient(90deg,#a78bfa,#818cf8)'; labelColor='#7c3aed'; }
+  monthProgressFill.style.background = grad;
+  monthProgressLabel.style.color = labelColor;
+  monthProgressLabel.textContent = t('{p}% ของเดือน', { p:pct.toFixed(0) });
+  renderStats();
+}
+
+function renderCalendarGrid(){
+  calGrid.innerHTML = '';
+  const firstDay = getFirstDayOfMonth(selectedMonth);
+  const totalDays = getDaysInMonth(selectedMonth);
+  const monthData = getCurrentMonthProgress();
+
+  for(let i=0;i<firstDay;i++){
+    const empty = document.createElement('div');
+    calGrid.appendChild(empty);
+  }
+  for(let day=1; day<=totalDays; day++){
+    const isToday = day === getCurrentDay() && isCurrentMonth();
+    const isDone = !!monthData[day];
+    const btn = document.createElement('button');
+    btn.className = 'cal-day' + (isDone?' done':'') + (isToday && !isDone ? ' today':'');
+    btn.setAttribute('aria-pressed', isDone ? 'true':'false');
+    btn.setAttribute('aria-label', isDone ? t('วันที่ {d} สวดแล้ว', { d:day }) : (isToday ? t('วันที่ {d} วันนี้ ยังไม่สวด', { d:day }) : t('วันที่ {d} ยังไม่สวด', { d:day })));
+    btn.innerHTML = '<span>'+day+'</span>' + (isDone ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '');
+    btn.addEventListener('click', () => toggleDay(day));
+    calGrid.appendChild(btn);
+  }
+}
+
+function toggleDay(day){
+  const monthKey = getMonthKey(selectedMonth);
+  if(!monthlyProgress[monthKey]) monthlyProgress[monthKey] = {};
+  const days = monthlyProgress[monthKey];
+  if(days[day]) delete days[day]; else days[day] = true;
+  saveData();
+  vibrate(30);
+
+  const totalDays = getDaysInMonth(selectedMonth);
+  const completedCount = Object.keys(days).length;
+  const monthPct = (completedCount/totalDays) * 100;
+  const milestones = [30,50,80];
+  const lastForMonth = lastMonthMilestone[monthKey] || 0;
+  for(const m of milestones){
+    if(monthPct >= m && lastForMonth < m){
+      lastMonthMilestone[monthKey] = m;
+      showMonthMilestone(m);
+      vibrate([100,50,100,50,200]);
+      break;
+    }
+  }
+  if(completedCount === totalDays){
+    setTimeout(()=>{ showMonthComplete(); vibrate([100,50,100,50,100,50,300]); }, 200);
+  }
+
+  renderMonthHeader();
+  renderCalendarGrid();
+}
+
+function showMonthMilestone(m){
+  milestoneEmoji.textContent = m===80 ? '🎉' : (m===50 ? '💪' : '⭐');
+  milestoneTitle.textContent = t(m===80 ? 'ใกล้ถึงเป้าแล้ว!' : (m===50 ? 'ครึ่งทางแล้ว!' : 'เริ่มต้นได้ดี!'));
+  milestoneText.textContent = t('สวดมนต์ไปแล้ว {m}% ของเดือนนี้', { m:m });
+  milestoneSub.textContent = t(m===80 ? 'อีกนิดเดียวครบแล้ว! 🔥' : (m===50 ? 'สู้ต่อไป! คุณทำได้! 💫' : 'เริ่มต้นที่ดี! ทำต่อไปเรื่อยๆ ✨'));
+  milestoneOverlay.style.display = 'flex';
+  setTimeout(()=>{ milestoneOverlay.style.display = 'none'; }, 3000);
+}
+
+function showMonthComplete(d){
+  d = d || selectedMonth;
+  const total = getDaysInMonth(d);
+  monthCompleteCount.textContent = lang === 'en' ? t('ครบ {a}/{a} วัน', { a:total }) : 'ครบ ' + total + '/' + total + ' วัน';
+  monthCompleteName.textContent = t('เดือน{m}', { m:getMonthName(d) }) ;
+  monthCompleteOverlay.style.display = 'flex';
+  setTimeout(()=>{ monthCompleteOverlay.style.display = 'none'; }, 4000);
+}
+
+function renderChantUI(){
+  targetRoundsLabel.textContent = targetRounds;
+  currentCountLabel.textContent = currentCount;
+  const progress = targetRounds > 0 ? (currentCount/targetRounds)*100 : 0;
+  const isComplete = currentCount === targetRounds && targetRounds > 0;
+
+  progressFill.style.width = progress + '%';
+  progressBarTrack.setAttribute('aria-valuenow', Math.round(progress));
+  progressPercentLabel.textContent = progress > 15 ? progress.toFixed(0)+'%' : '';
+
+  let grad, borderColor, statusColor, statusText;
+  if(progress >= 80){ grad='linear-gradient(90deg,#34d399,#059669)'; borderColor='#6ee7b7'; statusColor='#047857'; statusText=t('🎉🎊 เกือบถึงเป้าหมายแล้ว! 🎊🎉'); }
+  else if(progress >= 50){ grad='linear-gradient(90deg,#818cf8,#6366f1)'; borderColor='#a5b4fc'; statusColor='#4338ca'; statusText=t('💪✨ ครึ่งทางแล้ว! สู้ต่อ! ✨💪'); }
+  else if(progress >= 30){ grad='linear-gradient(90deg,#a78bfa,#818cf8)'; borderColor='#ddd6fe'; statusColor='#6d28d9'; statusText=t('⭐🌟 เริ่มได้ดีมาก! 🌟⭐'); }
+  else { grad='linear-gradient(90deg,#a78bfa,#7c3aed)'; borderColor='#ddd0fb'; statusColor='#5b21b6'; statusText=t('{p}% เสร็จสมบูรณ์', { p:progress.toFixed(0) }); }
+  progressFill.style.background = grad;
+  progressBarTrack.style.borderColor = borderColor;
+  progressStatusLabel.style.color = statusColor;
+  progressStatusLabel.textContent = statusText;
+
+  chantBtn.disabled = isComplete;
+  chantBtn.innerHTML = isComplete
+    ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg> ' + t('สวดครบแล้ว!')
+    : t('สวดครบ 1 รอบ');
+
+  afterCompleteBox.style.display = isComplete ? 'block' : 'none';
+
+  sceneState.progress = progress;
+  sceneState.complete = isComplete;
+}
+
+/* ----- Event wiring ----- */
+document.getElementById('prevMonthBtn').addEventListener('click', ()=>{
+  const d = new Date(selectedMonth); d.setMonth(d.getMonth()-1); selectedMonth = d;
+  renderMonthHeader(); renderCalendarGrid();
+});
+document.getElementById('nextMonthBtn').addEventListener('click', ()=>{
+  const d = new Date(selectedMonth); d.setMonth(d.getMonth()+1); selectedMonth = d;
+  renderMonthHeader(); renderCalendarGrid();
+});
+backToTodayBtn.addEventListener('click', ()=>{
+  selectedMonth = new Date();
+  renderMonthHeader(); renderCalendarGrid();
+});
+
+ageInput.addEventListener('input', ()=>{
+  const v = parseInt(ageInput.value);
+  setAgeHint(v);
+  startBtn.disabled = !(v>0 && v<=120);
+});
+
+startBtn.addEventListener('click', ()=>{
+  const rounds = parseInt(ageInput.value);
+  if(rounds>0 && rounds<=120){
+    targetRounds = rounds;
+    currentCount = 0;
+    started = true;
+    sceneState.progress = 0; sceneState.complete = false;
+    sessionDate = localDateStr(new Date());
+    prefs.age = rounds; savePrefs(prefs);
+    persistSession();
+    startScreen.style.display = 'none';
+    chantScreen.style.display = 'block';
+    renderChantUI();
+  }
+});
+
+chantBtn.addEventListener('click', ()=>{
+  rolloverCheck();
+  if(currentCount >= targetRounds) return;
+  currentCount++;
+  const newProgress = (currentCount/targetRounds)*100;
+  vibrate(100);
+
+  const milestones = [30,50,80];
+  for(const m of milestones){
+    if(newProgress >= m && lastMilestone < m){
+      lastMilestone = m;
+      vibrate([100,50,100]);
+      break;
+    }
+  }
+
+  if(currentCount === targetRounds){
+    const monthKey = getMonthKey(new Date());
+    const today = getCurrentDay();
+    if(!monthlyProgress[monthKey]) monthlyProgress[monthKey] = {};
+    monthlyProgress[monthKey][today] = true;
+    saveData();
+    lastMilestone = 0;
+
+    dailyCelebration.style.display = 'block';
+    vibrate([100,50,100,50,200]);
+    setTimeout(()=>{ dailyCelebration.style.display = 'none'; }, 3000);
+
+    const totalDays = getDaysInMonth(new Date());
+    const completedDays = Object.keys(monthlyProgress[monthKey]).length;
+    if(completedDays === totalDays){
+      setTimeout(()=>{ showMonthComplete(new Date()); vibrate([100,50,100,50,100,50,300]); }, 3500);
+    }
+    renderMonthHeader();
+    renderCalendarGrid();
+  }
+
+  persistSession();
+  checkReminder();
+  renderChantUI();
+  announce(currentCount >= targetRounds ? t('สวดครบแล้ววันนี้!') : t('สวดแล้ว {a} จาก {b} รอบ', { a:currentCount, b:targetRounds }));
+});
+
+resetBtn.addEventListener('click', ()=>{ resetConfirmOverlay.style.display = 'flex'; });
+cancelResetBtn.addEventListener('click', ()=>{ resetConfirmOverlay.style.display = 'none'; });
+confirmResetBtn.addEventListener('click', ()=>{
+  currentCount = 0;
+  lastMilestone = 0;
+  sceneState.progress = 0; sceneState.complete = false;
+  resetConfirmOverlay.style.display = 'none';
+  vibrate(50);
+  persistSession();
+  renderChantUI();
+});
+
+newSessionBtn.addEventListener('click', ()=>{
+  started = false;
+  targetRounds = 0;
+  currentCount = 0;
+  lastMilestone = 0;
+  sceneState.progress = 0; sceneState.complete = false;
+  clearSession();
+  ageInput.value = '';
+  setAgeHint(0);
+  startBtn.disabled = true;
+  chantScreen.style.display = 'none';
+  startScreen.style.display = 'block';
+});
+
+/* ----- Backup UI ----- */
+const backupInfo = document.getElementById('backupInfo');
+const backupStatus = document.getElementById('backupStatus');
+const importFile = document.getElementById('importFile');
+const pasteBox = document.getElementById('pasteBox');
+
+function fmtDate(iso){
+  try{ return new Date(iso).toLocaleString(locale(), { dateStyle:'medium', timeStyle:'short' }); }
+  catch(e){ return iso; }
+}
+function setStatus(msg, isError){
+  backupStatus.textContent = msg;
+  backupStatus.className = 'backup-status ' + (isError ? 'err' : 'ok');
+}
+function renderBackupInfo(){
+  const snaps = readSnapshots();
+  const lastExport = safeGet(LAST_EXPORT_KEY);
+  const total = countDays(monthlyProgress);
+  let html = '';
+  html += '<div>' + t('ข้อมูลทั้งหมด: <strong>{n}</strong> วันที่สวด', { n:total }) + '</div>';
+  html += '<div>' + t('สำรองอัตโนมัติ: <strong>{n}</strong> สำเนา', { n:snaps.length }) + (snaps.length ? t(' · ล่าสุด {d}', { d:fmtDate(snaps[0].savedAt) }) : '') + '</div>';
+  html += '<div>' + t('ส่งออกไฟล์ล่าสุด: {d}', { d:(lastExport ? fmtDate(lastExport) : t('ยังไม่เคย')) }) + '</div>';
+  const stale = !lastExport || (Date.now() - new Date(lastExport).getTime()) > 7*24*3600*1000;
+  if(total > 0 && stale){
+    html += '<div class="backup-warn">' + t('แนะนำให้ส่งออกไฟล์สำรองเก็บไว้นอกเครื่อง (ยังไม่ได้ส่งออกใน 7 วันที่ผ่านมา)') + '</div>';
+  }
+  backupInfo.innerHTML = html;
+}
+function applyImported(progress, label){
+  const before = countDays(monthlyProgress);
+  monthlyProgress = mergeProgress(monthlyProgress, progress);
+  saveData();
+  renderMonthHeader();
+  renderCalendarGrid();
+  const added = countDays(monthlyProgress) - before;
+  setStatus(t('{label}: เพิ่ม {a} วัน (รวมทั้งหมด {b} วัน) — ข้อมูลเดิมไม่ถูกลบ', { label:t(label), a:added, b:countDays(monthlyProgress) }), false);
+}
+
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  const text = JSON.stringify(buildBackup(monthlyProgress), null, 2);
+  const blob = new Blob([text], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const d = new Date();
+  const stamp = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  const a = document.createElement('a');
+  a.href = url; a.download = 'itipiso-backup-' + stamp + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=> URL.revokeObjectURL(url), 1000);
+  safeSet(LAST_EXPORT_KEY, new Date().toISOString());
+  renderBackupInfo();
+  setStatus(t('สั่งดาวน์โหลดไฟล์สำรองแล้ว (itipiso-backup-{s}.json) — หากไม่มีไฟล์ขึ้น ให้ใช้ปุ่ม "คัดลอกข้อมูล" แทน', { s:stamp }), false);
+});
+
+document.getElementById('copyBtn').addEventListener('click', async ()=>{
+  const text = JSON.stringify(buildBackup(monthlyProgress));
+  let ok = false;
+  try{ await navigator.clipboard.writeText(text); ok = true; }
+  catch(e){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      ok = document.execCommand('copy'); ta.remove();
+    }catch(e2){ ok = false; }
+  }
+  if(ok){
+    safeSet(LAST_EXPORT_KEY, new Date().toISOString());
+    renderBackupInfo();
+    setStatus(t('คัดลอกข้อมูลสำรองแล้ว — นำไปวางเก็บใน Notes / LINE Keep / อีเมลถึงตัวเองได้'), false);
+  } else {
+    pasteBox.value = text;
+    document.getElementById('pasteDetails').open = true;
+    setStatus(t('คัดลอกอัตโนมัติไม่ได้ — ข้อมูลถูกใส่ในช่องด้านล่างแล้ว ให้กดเลือกทั้งหมดแล้วคัดลอกเอง'), true);
+  }
+});
+
+document.getElementById('importBtn').addEventListener('click', ()=> importFile.click());
+importFile.addEventListener('change', async ()=>{
+  const file = importFile.files && importFile.files[0];
+  importFile.value = '';
+  if(!file) return;
+  if(file.size > 1024*1024){ setStatus(t('ไฟล์ใหญ่ผิดปกติ (เกิน 1 MB) ไม่ใช่ไฟล์สำรองของแอพนี้'), true); return; }
+  const r = parseBackupText(await file.text());
+  if(!r.ok){ setStatus(t(r.error), true); return; }
+  applyImported(r.progress, 'นำเข้าไฟล์สำรองสำเร็จ');
+});
+
+document.getElementById('pasteImportBtn').addEventListener('click', ()=>{
+  const r = parseBackupText(pasteBox.value.trim());
+  if(!r.ok){ setStatus(t(r.error), true); return; }
+  applyImported(r.progress, 'นำเข้าจากข้อความสำเร็จ');
+  pasteBox.value = '';
+});
+
+document.getElementById('restoreBtn').addEventListener('click', ()=>{
+  const rec = snapshotUnion();
+  if(countDays(rec) === 0){ setStatus(t('ยังไม่มีสำเนาสำรองอัตโนมัติให้กู้คืน'), true); return; }
+  applyImported(rec, 'กู้คืนจากสำรองอัตโนมัติ');
+});
+
+/* ===== Prefs, session, chant mode ===== */
+let prefs = loadPrefs();
+let sessionDate = null;
+function persistSession(){
+  if(started && sessionDate) saveSession({ date: sessionDate, target: targetRounds, count: currentCount });
+}
+function rolloverCheck(){
+  // page left open past midnight: yesterday's count must not carry into today
+  const today = localDateStr(new Date());
+  if(started && sessionDate && sessionDate !== today){
+    currentCount = 0; lastMilestone = 0; sessionDate = today;
+    sceneState.progress = 0; sceneState.complete = false;
+    persistSession(); renderChantUI();
+  }
+}
+const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+const chantTitle = document.getElementById('chantTitle');
+const chantParts = document.getElementById('chantParts');
+function renderChantText(){
+  const c = CHANTS[prefs.mode] || CHANTS.short;
+  chantTitle.textContent = t(c.title);
+  chantParts.textContent = '';
+  c.parts.forEach(part=>{
+    const box = document.createElement('div'); box.className = 'chant-part';
+    if(part.label){ const l = document.createElement('span'); l.className = 'chant-part-label'; l.textContent = t(part.label); box.appendChild(l); }
+    const tx = document.createElement('p'); tx.style.margin = '0'; tx.textContent = t(part.text); box.appendChild(tx);
+    chantParts.appendChild(box);
+  });
+  modeBtns.forEach(b=> b.setAttribute('aria-pressed', b.dataset.mode === prefs.mode ? 'true' : 'false'));
+}
+modeBtns.forEach(b=> b.addEventListener('click', ()=>{ prefs.mode = b.dataset.mode; savePrefs(prefs); renderChantText(); }));
+
+/* ===== Reminder ===== */
+const reminderBanner = document.getElementById('reminderBanner');
+const remToggle = document.getElementById('remToggle');
+const remTime = document.getElementById('remTime');
+const remStatus = document.getElementById('remStatus');
+const remGcalLink = document.getElementById('remGcalLink');
+function setRemStatus(msg, isErr){ remStatus.textContent = msg; remStatus.className = 'backup-status ' + (isErr ? 'err' : 'ok'); }
+function isTodayDone(){
+  const m = monthlyProgress[getMonthKey(new Date())];
+  return !!(m && m[getCurrentDay()]);
+}
+function checkReminder(){
+  const now = new Date(), today = localDateStr(now);
+  const due = reminderDue(now, prefs, isTodayDone());
+  reminderBanner.style.display = (due && prefs.dismissedDate !== today) ? 'flex' : 'none';
+  if(due && prefs.notifiedDate !== today && 'Notification' in window && Notification.permission === 'granted'){
+    try{ const tx = remTexts(); new Notification(tx.title, { body: tx.desc }); }catch(e){}
+    prefs.notifiedDate = today; savePrefs(prefs);
+  }
+}
+function syncReminderUI(){
+  remToggle.checked = prefs.reminderOn;
+  remTime.value = prefs.reminderTime;
+  let tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
+  remGcalLink.href = buildGcalUrl(prefs.reminderTime, new Date(), tz, remTexts());
+}
+remToggle.addEventListener('change', ()=>{ prefs.reminderOn = remToggle.checked; savePrefs(prefs); checkReminder(); setRemStatus(t(prefs.reminderOn ? 'เปิดการเตือนในแอพแล้ว' : 'ปิดการเตือนในแอพแล้ว'), false); });
+remTime.addEventListener('change', ()=>{
+  if(/^([01]\d|2[0-3]):[0-5]\d$/.test(remTime.value)){ prefs.reminderTime = remTime.value; prefs.notifiedDate = null; savePrefs(prefs); syncReminderUI(); checkReminder(); }
+});
+document.getElementById('reminderDismissBtn').addEventListener('click', ()=>{ prefs.dismissedDate = localDateStr(new Date()); savePrefs(prefs); checkReminder(); });
+document.getElementById('remIcsBtn').addEventListener('click', ()=>{
+  try{
+    const blob = new Blob([buildIcs(prefs.reminderTime, new Date(), remTexts())], { type:'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'itipiso-reminder.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    setRemStatus(t('สร้างไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มเหตุการณ์ซ้ำรายวัน (ถ้าไม่มีไฟล์ขึ้นให้ใช้ปุ่ม Google Calendar)'), false);
+  }catch(e){ setRemStatus(t('สร้างไฟล์ไม่สำเร็จ ลองใช้ปุ่ม Google Calendar แทน'), true); }
+});
+document.getElementById('remNotifyBtn').addEventListener('click', async ()=>{
+  if(!('Notification' in window)){ setRemStatus(t('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน'), true); return; }
+  try{
+    const r = await Notification.requestPermission();
+    setRemStatus(r === 'granted' ? t('อนุญาตแล้ว จะแจ้งเตือนเมื่อแอพเปิดอยู่และถึงเวลา') : t('ยังไม่ได้รับอนุญาตการแจ้งเตือน'), r !== 'granted');
+  }catch(e){ setRemStatus(t('ขออนุญาตการแจ้งเตือนไม่สำเร็จ'), true); }
+});
+
+/* ===== Shareable month card ===== */
+function drawSummaryCard(canvas, sum){
+  const W = 1080, H = 1350; canvas.width = W; canvas.height = H;
+  const c = canvas.getContext('2d');
+  const FONT = '"Raleway","Sarabun","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif';
+  const HEAD = '"Lora","Noto Serif Thai","Sarabun",serif';
+  const bg = c.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#f5f0ff'); bg.addColorStop(1,'#ecfdf5');
+  c.fillStyle = bg; c.fillRect(0,0,W,H);
+  const og = c.createRadialGradient(W-170,170,10,W-170,170,380); og.addColorStop(0,'rgba(124,58,237,.30)'); og.addColorStop(1,'rgba(124,58,237,0)');
+  c.fillStyle = og; c.fillRect(0,0,W,H);
+  const eg = c.createRadialGradient(150,H-150,10,150,H-150,380); eg.addColorStop(0,'rgba(5,150,105,.25)'); eg.addColorStop(1,'rgba(5,150,105,0)');
+  c.fillStyle = eg; c.fillRect(0,0,W,H);
+  c.textAlign = 'center';
+  c.fillStyle = '#4c1d95'; c.font = '700 58px ' + HEAD; c.fillText(t('สวดอิติปิโสประจำเดือน'), W/2, 130);
+  c.fillStyle = '#7c3aed'; c.font = '600 46px ' + FONT; c.fillText(getMonthName(new Date(sum.year, sum.month-1, 1)) + ' ' + yearLabel(sum.year), W/2, 205);
+  c.fillStyle = '#4c1d95'; c.font = '800 190px ' + FONT; c.fillText(sum.done + '/' + sum.total, W/2, 430);
+  c.fillStyle = '#5b21b6'; c.font = '600 42px ' + FONT; c.fillText(t('วันที่สวดครบ · {p}%', { p:sum.pct }), W/2, 500);
+  const cellW = 120, rowH = 92, gx = (W - cellW*7)/2, gy = 625;
+  const dows = DOWS[lang];
+  c.font = '700 30px ' + FONT; c.fillStyle = '#7c3aed';
+  dows.forEach((d,i)=> c.fillText(d, gx + cellW*i + cellW/2, gy - 22));
+  for(let d=1; d<=sum.total; d++){
+    const idx = sum.firstDow + d - 1, col = idx % 7, row = Math.floor(idx/7);
+    const cx = gx + cellW*col + cellW/2, cy = gy + rowH*row + 38;
+    c.beginPath(); c.arc(cx, cy, 34, 0, Math.PI*2);
+    if(sum.days[d-1]){ const g = c.createLinearGradient(cx-34,cy-34,cx+34,cy+34); g.addColorStop(0,'#34d399'); g.addColorStop(1,'#059669'); c.fillStyle = g; }
+    else c.fillStyle = '#ede9fe';
+    c.fill();
+    if(sum.todayDay === d){ c.lineWidth = 5; c.strokeStyle = '#7c3aed'; c.beginPath(); c.arc(cx, cy, 40, 0, Math.PI*2); c.stroke(); }
+    c.fillStyle = sum.days[d-1] ? '#ffffff' : '#7c6aa8'; c.font = '700 30px ' + FONT; c.fillText(String(d), cx, cy + 11);
+  }
+  c.fillStyle = '#065f46'; c.font = '700 40px ' + FONT; c.fillText(t('ต่อเนื่องยาวที่สุด {n}', { n:nd(sum.longest) }), W/2, 1252);
+  c.fillStyle = '#7c6aa8'; c.font = '500 30px ' + FONT; c.fillText(t('นับรอบสวดอิติปิโสตามอายุ'), W/2, 1312);
+}
+const shareOverlay = document.getElementById('shareOverlay');
+const shareImg = document.getElementById('shareImg');
+const shareDownloadLink = document.getElementById('shareDownloadLink');
+const shareNativeBtn = document.getElementById('shareNativeBtn');
+let shareBlob = null, shareUrl = null;
+async function openShareCard(){
+  try{ if(document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,1500))]); }catch(e){}
+  const sum = monthSummary(monthlyProgress, selectedMonth.getFullYear(), selectedMonth.getMonth()+1, new Date());
+  const canvas = document.createElement('canvas');
+  drawSummaryCard(canvas, sum);
+  canvas.toBlob(blob=>{
+    if(!blob){ return; }
+    if(shareUrl) URL.revokeObjectURL(shareUrl);
+    shareBlob = blob; shareUrl = URL.createObjectURL(blob);
+    shareImg.src = shareUrl; shareDownloadLink.href = shareUrl;
+    shareDownloadLink.download = 'itipiso-' + sum.year + '-' + pad2(sum.month) + '.png';
+    shareNativeBtn.style.display = (navigator.share) ? '' : 'none';
+    shareOverlay.style.display = 'flex';
+  }, 'image/png');
+}
+document.getElementById('shareMonthBtn').addEventListener('click', openShareCard);
+document.getElementById('shareCloseBtn').addEventListener('click', ()=>{ shareOverlay.style.display = 'none'; });
+shareOverlay.addEventListener('click', e=>{ if(e.target === shareOverlay) shareOverlay.style.display = 'none'; });
+shareNativeBtn.addEventListener('click', async ()=>{
+  if(!shareBlob || !navigator.share) return;
+  try{
+    const file = new File([shareBlob], shareDownloadLink.download, { type:'image/png' });
+    if(navigator.canShare && navigator.canShare({ files:[file] })) await navigator.share({ files:[file], title:t('สรุปการสวดอิติปิโส') });
+    else await navigator.share({ title:t('สรุปการสวดอิติปิโส'), text:t('สรุปการสวดอิติปิโสประจำเดือนของฉัน') });
+  }catch(e){ /* user cancelled */ }
+});
+
+/* ===== PWA: install + service worker (only on http/https) ===== */
+let deferredInstall = null;
+const installRow = document.getElementById('installRow');
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; installRow.style.display = 'block'; });
+document.getElementById('installBtn').addEventListener('click', async ()=>{
+  if(!deferredInstall) return;
+  try{ deferredInstall.prompt(); await deferredInstall.userChoice; }catch(e){}
+  deferredInstall = null; installRow.style.display = 'none';
+});
+window.addEventListener('appinstalled', ()=>{ installRow.style.display = 'none'; });
+(function(){
+  const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if(isIOS && !standalone) document.getElementById('iosHint').style.display = 'block';
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load', ()=>{ try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} });
+  }
+})();
+
+/* ===== Language & onboarding ===== */
+function setAgeHint(v){ ageHint.textContent = t('จะสวด {n} รอบตามอายุของคุณ', { n: v > 0 ? v : 0 }); }
+const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
+function setLang(l, persist){
+  lang = (l === 'en') ? 'en' : 'th';
+  if(persist !== false){ prefs.lang = lang; savePrefs(prefs); }
+  walkI18n();
+  langBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
+  setAgeHint(startScreen.style.display === 'none' ? targetRounds : (parseInt(ageInput.value) || 0));
+  renderMonthHeader(); renderCalendarGrid(); renderChantUI(); renderChantText(); renderBackupInfo(); syncReminderUI();
+  backupStatus.textContent = ''; remStatus.textContent = '';
+  if(onboardEl.style.display !== 'none') obRender();
+}
+langBtns.forEach(b => b.addEventListener('click', ()=> setLang(b.dataset.lang)));
+
+const onboardEl = document.getElementById('onboard');
+const OB_STEPS = [
+  { icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/>', title:'กรอกอายุ', body:'จำนวนรอบที่สวดเท่ากับอายุของคุณ เช่น อายุ 25 ก็สวด 25 รอบต่อวัน' },
+  { icon:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/>', title:'สวดจบแล้วกดนับ', body:'สวดอิติปิโสหนึ่งรอบ แล้วกด "สวดครบ 1 รอบ" ทำซ้ำจนครบ มือถือจะสั่นเมื่อถึงช่วงสำคัญ' },
+  { icon:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"/>', title:'ปฏิทินและสถิติ', body:'เมื่อสวดครบ วันนี้จะถูกติ๊กในปฏิทินให้เอง ดูสถิติต่อเนื่อง ตั้งเตือน และสำรองข้อมูลได้ด้านล่าง' }
+];
+let obStep = -1;
+function obRender(){
+  const isLang = obStep < 0;
+  document.getElementById('obLang').style.display = isLang ? 'block' : 'none';
+  document.getElementById('obSteps').style.display = isLang ? 'none' : 'block';
+  if(isLang) return;
+  const st = OB_STEPS[obStep];
+  document.getElementById('obIcon').innerHTML = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + st.icon + '</svg>';
+  document.getElementById('obTitle').textContent = t(st.title);
+  document.getElementById('obBody').textContent = t(st.body);
+  document.getElementById('obDots').innerHTML = OB_STEPS.map((_,i)=> '<span class="ob-dot' + (i === obStep ? ' on' : '') + '"></span>').join('');
+  document.getElementById('obStepLabel').textContent = t('ขั้นที่ {n} จาก {m}', { n:obStep+1, m:OB_STEPS.length });
+  const last = obStep === OB_STEPS.length - 1;
+  document.getElementById('obNext').textContent = t(last ? 'เริ่มใช้งาน' : 'ถัดไป');
+  document.getElementById('obSkip').style.visibility = last ? 'hidden' : 'visible';
+}
+function openOnboarding(withLang){
+  obStep = withLang ? -1 : 0;
+  onboardEl.style.display = 'flex';
+  obRender();
+  const f = onboardEl.querySelector(withLang ? '.ob-lang-btn' : '#obNext'); if(f) f.focus();
+}
+function closeOnboarding(){
+  onboardEl.style.display = 'none';
+  if(!prefs.onboarded){ prefs.onboarded = true; savePrefs(prefs); }
+  try{ (startScreen.style.display !== 'none' ? ageInput : chantBtn).focus({ preventScroll:true }); }catch(e){}
+}
+document.querySelectorAll('.ob-lang-btn').forEach(b => b.addEventListener('click', ()=>{ setLang(b.dataset.pick); obStep = 0; obRender(); document.getElementById('obNext').focus(); }));
+document.getElementById('obNext').addEventListener('click', ()=>{ if(obStep >= OB_STEPS.length - 1) closeOnboarding(); else { obStep++; obRender(); } });
+document.getElementById('obSkip').addEventListener('click', closeOnboarding);
+document.getElementById('helpBtn').addEventListener('click', ()=> openOnboarding(false));
+onboardEl.addEventListener('keydown', e=>{ if(e.key === 'Escape' && obStep >= 0) closeOnboarding(); });
+
+/* ===== Display & accessibility ===== */
+const liveEl = document.getElementById('liveAnnounce');
+function announce(msg){ liveEl.textContent = ''; setTimeout(()=>{ liveEl.textContent = msg; }, 30); }
+const hcToggle = document.getElementById('hcToggle'), rmToggle = document.getElementById('rmToggle'), hapToggle = document.getElementById('hapToggle');
+const fontValue = document.getElementById('fontValue');
+const mq = q => (window.matchMedia ? window.matchMedia(q).matches : false);
+function effContrast(){ return prefs.contrast !== null ? prefs.contrast : mq('(prefers-contrast: more)'); }
+function effReduce(){ return prefs.reduceMotion !== null ? prefs.reduceMotion : mq('(prefers-reduced-motion: reduce)'); }
+function applyDisplay(){
+  document.documentElement.style.fontSize = prefs.fontScale + '%';
+  document.body.classList.toggle('hc', effContrast());
+  document.body.classList.toggle('rm', effReduce());
+  sceneState.reduce = effReduce(); if(sceneState.kick) sceneState.kick();
+  hcToggle.checked = effContrast(); rmToggle.checked = effReduce(); hapToggle.checked = prefs.haptics !== false;
+  fontValue.textContent = prefs.fontScale + '%';
+  const i = FONT_STEPS.indexOf(prefs.fontScale);
+  ['fontDown','fontDown2'].forEach(id => document.getElementById(id).disabled = i <= 0);
+  ['fontUp','fontUp2'].forEach(id => document.getElementById(id).disabled = i >= FONT_STEPS.length - 1);
+}
+function stepFont(d){
+  const i = Math.max(0, Math.min(FONT_STEPS.length - 1, FONT_STEPS.indexOf(prefs.fontScale) + d));
+  prefs.fontScale = FONT_STEPS[i]; savePrefs(prefs); applyDisplay(); announce(fontValue.textContent);
+}
+['fontDown','fontDown2'].forEach(id => document.getElementById(id).addEventListener('click', ()=> stepFont(-1)));
+['fontUp','fontUp2'].forEach(id => document.getElementById(id).addEventListener('click', ()=> stepFont(1)));
+document.getElementById('fontReset').addEventListener('click', ()=>{ prefs.fontScale = 100; savePrefs(prefs); applyDisplay(); });
+hcToggle.addEventListener('change', ()=>{ prefs.contrast = hcToggle.checked; savePrefs(prefs); applyDisplay(); });
+rmToggle.addEventListener('change', ()=>{ prefs.reduceMotion = rmToggle.checked; savePrefs(prefs); applyDisplay(); });
+hapToggle.addEventListener('change', ()=>{ prefs.haptics = hapToggle.checked; savePrefs(prefs); if(prefs.haptics) vibrate(60); });
+
+// Dialog behaviour: focus moves in, Tab stays inside, Esc closes, focus returns to the opener
+['resetConfirmOverlay','shareOverlay','onboard'].forEach(id=>{
+  const el = document.getElementById(id); let opener = null, open = false;
+  const focusables = () => Array.from(el.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(x => x.offsetParent !== null);
+  new MutationObserver(()=>{
+    const nowOpen = el.style.display !== 'none';
+    if(nowOpen && !open){ open = true; opener = document.activeElement; const f = focusables()[0]; if(f && !el.contains(document.activeElement)) f.focus(); }
+    else if(!nowOpen && open){ open = false; try{ if(opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll:true }); }catch(e){} }
+  }).observe(el, { attributes:true, attributeFilter:['style'] });
+  el.addEventListener('keydown', e=>{
+    if(e.key === 'Escape' && id !== 'onboard') el.style.display = 'none';
+    if(e.key === 'Tab'){
+      const f = focusables(); if(!f.length) return;
+      if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+      else if(!e.shiftKey && document.activeElement === f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+    }
+  });
+});
+
+/* ===== Collapsible cards (keeps the page short) ===== */
+(function(){
+  const defs = { stats:'#statsTitle', reminder:'#reminderCard h2', display:'#displayTitle', backup:'#backupTitle' };
+  const CHEV = '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  Object.keys(defs).forEach(key=>{
+    const h = document.querySelector(defs[key]); if(!h) return;
+    const body = document.createElement('div'); body.className = 'collapse-body'; body.id = 'cbody-' + key;
+    while(h.nextSibling) body.appendChild(h.nextSibling);
+    h.parentNode.appendChild(body);
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'collapse-head';
+    btn.setAttribute('aria-controls', body.id);
+    while(h.firstChild) btn.appendChild(h.firstChild);
+    btn.insertAdjacentHTML('beforeend', CHEV);
+    h.appendChild(btn); h.style.marginBottom = '0';
+    const apply = open => { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); body.hidden = !open; };
+    apply(prefs.openCards[key]);
+    btn.addEventListener('click', ()=>{ prefs.openCards[key] = body.hidden; apply(prefs.openCards[key]); savePrefs(prefs); });
+  });
+})();
+
+/* ----- Init ----- */
+const recoveredOnLoad = loadData();
+renderMonthHeader();
+renderCalendarGrid();
+renderBackupInfo();
+renderChantText();
+syncReminderUI();
+applyDisplay();
+(function restoreSession(){
+  if(prefs.age){ ageInput.value = prefs.age; setAgeHint(prefs.age); startBtn.disabled = false; }
+  const sess = loadSession(new Date());
+  if(sess){
+    targetRounds = sess.target; currentCount = sess.count; started = true; sessionDate = sess.date;
+    lastMilestone = [80,50,30].find(m => (currentCount/targetRounds)*100 >= m) || 0;
+    sceneState.progress = (currentCount/targetRounds)*100; sceneState.complete = currentCount === targetRounds;
+    ageInput.value = targetRounds; setAgeHint(targetRounds); startBtn.disabled = false;
+    startScreen.style.display = 'none'; chantScreen.style.display = 'block';
+    renderChantUI();
+  }
+})();
+checkReminder();
+{
+  const detected = (navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en';
+  setLang(prefs.lang || detected, false);
+  if(!prefs.onboarded) openOnboarding(!prefs.lang);
+}
+setInterval(()=>{ rolloverCheck(); checkReminder(); }, 30000);
+if(recoveredOnLoad){ setStatus(t('พบข้อมูลหลักหาย/เสียหาย จึงกู้คืนจากสำรองอัตโนมัติให้แล้ว'), false); }
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ rolloverCheck(); renderMonthHeader(); renderCalendarGrid(); checkReminder(); } });
+loadBackground();
+</script>
+</body>
+</html>
