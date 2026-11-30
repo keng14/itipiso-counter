@@ -509,6 +509,7 @@
   <div class="col-side">
   <!-- Calendar card -->
   <div class="neu-card" style="padding:24px; margin-bottom:24px;">
+    <h2 id="calTitle" class="font-heading" style="margin:0 0 14px; color:#4c1d95; font-size:1.2rem; display:flex; align-items:center; gap:8px;">📅 ปฏิทิน</h2>
     <div class="cal-head">
       <button class="icon-btn" id="prevMonthBtn" aria-label="เดือนก่อนหน้า">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1012,7 +1013,7 @@ function pad2(n){ return String(n).padStart(2,'0'); }
 function localDateStr(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
 const FONT_STEPS = [100,115,130,150,175];
 function sanitizePrefs(o){
-  const p = { age:null, mode:'short', lang:null, onboarded:false, fontScale:100, contrast:null, reduceMotion:null, theme:null, goalMode:'age', customTarget:null, wanPhraBig:false, tapTick:true, badges:{}, haptics:true, audioSpeed:1, audioAuto:false, audioRepeat:false, audioBell:true, openCards:{ stats:true, backup:false, display:false } };
+  const p = { age:null, mode:'short', lang:null, onboarded:false, fontScale:100, contrast:null, reduceMotion:null, theme:null, goalMode:'age', customTarget:null, wanPhraBig:false, tapTick:true, badges:{}, haptics:true, audioSpeed:1, audioAuto:false, audioRepeat:false, audioBell:true, openCards:{ stats:true, audio:true, calendar:true, backup:false, display:false } };
   if(o && typeof o === 'object'){
     const a = Number(o.age);
     if(Number.isInteger(a) && a >= 1 && a <= 120) p.age = a;
@@ -1308,6 +1309,7 @@ Object.assign(EN, {
 });
 Object.assign(EN, { 'ธีมสี':'Color theme','ตามระบบ':'System','สว่าง':'Light','มืด':'Dark' });
 Object.assign(EN, { 'สวดครบแล้ว! สวดเพิ่มได้':'Completed! You can keep chanting' });
+Object.assign(EN, { '📅 ปฏิทิน':'📅 Calendar' });
 Object.assign(EN, {
  'เป้าหมายรอบต่อวัน':'Daily round goal','ตามอายุ':'By age','กำหนดเอง':'Custom','108 รอบ':'108 rounds','จำนวนรอบต่อวัน (1–1000)':'Rounds per day (1–1000)','เช่น 9':'e.g. 9',
  'จะสวด {n} รอบต่อวัน':'You will chant {n} rounds a day','จะสวด 108 รอบต่อวัน (ใช้เวลานาน แนะนำโหมดแตะนับหรือเสียงนำสวดต่อเนื่อง)':'You will chant 108 rounds a day (it takes a while — tap mode or continuous guided audio helps)','วันนี้วันพระ เป้าหมายเป็น 108 รอบ':'today is Wan Phra, so the goal is 108 rounds',
@@ -2368,7 +2370,7 @@ hapToggle.addEventListener('change', ()=>{ prefs.haptics = hapToggle.checked; sa
 
 /* ===== Collapsible cards (keeps the page short) ===== */
 (function(){
-  const defs = { stats:'#statsTitle', display:'#displayTitle', backup:'#backupTitle' };
+  const defs = { audio:'#audioTitle', calendar:'#calTitle', stats:'#statsTitle', display:'#displayTitle', backup:'#backupTitle' };
   const CHEV = '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   Object.keys(defs).forEach(key=>{
     const h = document.querySelector(defs[key]); if(!h) return;
