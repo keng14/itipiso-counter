@@ -1,6 +1,6 @@
 /* Service worker: offline shell + stale-while-revalidate for CDN/fonts.
    Bump CACHE when you change any cached file. */
-const CACHE = 'itipiso-v7';
+const CACHE = 'itipiso-v8';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
   './audio/short.m4a', './audio/buddha.m4a', './audio/dhamma.m4a', './audio/sangha.m4a', './audio/kroatnam.m4a', './audio/metta.m4a'];
 

@@ -362,11 +362,6 @@
     </div>
   </header>
 
-  <div class="rem-banner" id="reminderBanner" role="status">
-    <span id="reminderBannerText">ถึงเวลาสวดมนต์แล้ว วันนี้ยังไม่ได้สวด</span>
-    <button type="button" id="reminderDismissBtn" aria-label="ปิดการเตือนวันนี้">ปิด</button>
-  </div>
-
   <div class="col-main">
   <p class="wp-today" id="wpToday" style="display:none;" role="status"></p>
   <!-- Start screen -->
@@ -437,6 +432,19 @@
       <div id="chantParts"></div>
     </div>
 
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <button class="btn btn-soft" id="tapModeBtn" type="button">🖐 โหมดแตะนับเต็มจอ</button>
+      <button class="btn btn-primary" id="chantBtn">สวดครบ 1 รอบ</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <button class="btn btn-soft" id="resetBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          เริ่มใหม่
+        </button>
+        <button class="btn btn-muted" id="newSessionBtn">เปลี่ยนเป้าหมาย</button>
+      </div>
+    </div>
+
+    <div style="height:20px;"></div>
     <section class="audio-panel" id="audioPanel" aria-labelledby="audioTitle">
       <h3 class="font-heading audio-title" id="audioTitle">🔊 เสียงนำสวด</h3>
       <div class="audio-main">
@@ -458,18 +466,6 @@
       </details>
       <p class="audio-now" id="audioNow"></p>
     </section>
-
-    <div style="display:flex; flex-direction:column; gap:12px;">
-      <button class="btn btn-soft" id="tapModeBtn" type="button">🖐 โหมดแตะนับเต็มจอ</button>
-      <button class="btn btn-primary" id="chantBtn">สวดครบ 1 รอบ</button>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-        <button class="btn btn-soft" id="resetBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-          เริ่มใหม่
-        </button>
-        <button class="btn btn-muted" id="newSessionBtn">เปลี่ยนเป้าหมาย</button>
-      </div>
-    </div>
 
     <div id="afterCompleteBox" style="display:none; margin-top:24px;">
       <div style="text-align:center; padding:16px; background:#ecfdf5; border:2px solid #a7f3d0; border-radius:12px; margin-bottom:16px;">
@@ -544,28 +540,12 @@
     <div id="statsMsg" class="stats-msg" role="status" aria-live="polite"></div>
   </section>
 
-  <!-- Reminder & install -->
-  <div class="neu-card" id="reminderCard" style="padding:24px; margin-bottom:24px;">
-    <h2 class="font-heading" style="margin:0 0 12px;color:#4c1d95;font-size:1.25rem;">เตือนสวดมนต์ประจำวัน</h2>
-    <div class="switch-row">
-      <label for="remToggle" style="margin:0;">เปิดการเตือนในแอพ</label>
-      <input type="checkbox" id="remToggle" />
-    </div>
-    <div style="margin-bottom:14px;">
-      <label for="remTime">เวลาที่อยากสวด</label>
-      <input type="time" id="remTime" value="06:00" />
-    </div>
-    <div class="backup-grid">
-      <button class="btn btn-soft" id="remIcsBtn" type="button">ดาวน์โหลดไฟล์ปฏิทิน (.ics)</button>
-      <a class="btn btn-soft" id="remGcalLink" target="_blank" rel="noopener" href="#">เพิ่มลง Google Calendar</a>
-      <button class="btn btn-soft full" id="remNotifyBtn" type="button">อนุญาตการแจ้งเตือนของเบราว์เซอร์</button>
-    </div>
-    <p class="hint" style="margin:12px 0 0;">เว็บแอพส่งการเตือนตอนปิดแอพเองไม่ได้ ถ้าต้องการให้เตือนตรงเวลาแม้ปิดแอพ แนะนำให้เพิ่มเหตุการณ์ซ้ำรายวันลงปฏิทินในเครื่อง (2 ปุ่มด้านบน) ส่วนการเตือนในแอพจะขึ้นแถบแจ้งเมื่อเปิดแอพหลังถึงเวลาและวันนี้ยังไม่ได้สวด</p>
-    <div class="backup-status" id="remStatus" role="status" aria-live="polite"></div>
-    <div id="installRow" style="display:none; margin-top:16px;">
+  <!-- Install -->
+  <div class="neu-card" id="installCard" style="padding:24px; margin-bottom:24px; display:none;">
+    <div id="installRow" style="display:none;">
       <button class="btn btn-primary" id="installBtn" type="button">ติดตั้งแอพลงหน้าจอหลัก</button>
     </div>
-    <p class="hint" id="iosHint" style="display:none; margin:12px 0 0;">iPhone/iPad: แตะปุ่มแชร์ของ Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p>
+    <p class="hint" id="iosHint" style="display:none; margin:0;">iPhone/iPad: แตะปุ่มแชร์ของ Safari แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p>
   </div>
 
   <!-- Display & accessibility -->
@@ -1010,13 +990,11 @@ function pad2(n){ return String(n).padStart(2,'0'); }
 function localDateStr(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
 const FONT_STEPS = [100,115,130,150,175];
 function sanitizePrefs(o){
-  const p = { age:null, mode:'short', reminderOn:false, reminderTime:'06:00', dismissedDate:null, notifiedDate:null, lang:null, onboarded:false, fontScale:100, contrast:null, reduceMotion:null, theme:null, goalMode:'age', customTarget:null, wanPhraBig:false, tapTick:true, badges:{}, haptics:true, audioSpeed:1, audioAuto:false, audioRepeat:false, audioBell:true, openCards:{ stats:true, reminder:false, backup:false, display:false } };
+  const p = { age:null, mode:'short', lang:null, onboarded:false, fontScale:100, contrast:null, reduceMotion:null, theme:null, goalMode:'age', customTarget:null, wanPhraBig:false, tapTick:true, badges:{}, haptics:true, audioSpeed:1, audioAuto:false, audioRepeat:false, audioBell:true, openCards:{ stats:true, backup:false, display:false } };
   if(o && typeof o === 'object'){
     const a = Number(o.age);
     if(Number.isInteger(a) && a >= 1 && a <= 120) p.age = a;
     if(o.mode === 'full' || o.mode === 'short') p.mode = o.mode;
-    p.reminderOn = o.reminderOn === true;
-    if(typeof o.reminderTime === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(o.reminderTime)) p.reminderTime = o.reminderTime;
     if(o.lang === 'th' || o.lang === 'en') p.lang = o.lang;
     if(FONT_STEPS.indexOf(o.fontScale) > -1) p.fontScale = o.fontScale;
     if(typeof o.contrast === 'boolean') p.contrast = o.contrast;
@@ -1034,7 +1012,6 @@ function sanitizePrefs(o){
     if(o.audioBell === false) p.audioBell = false;
     p.onboarded = o.onboarded === true;
     if(o.openCards && typeof o.openCards === 'object') Object.keys(p.openCards).forEach(k => { if(typeof o.openCards[k] === 'boolean') p.openCards[k] = o.openCards[k]; });
-    ['dismissedDate','notifiedDate'].forEach(k => { if(typeof o[k] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o[k])) p[k] = o[k]; });
   }
   return p;
 }
@@ -1053,68 +1030,6 @@ function loadSession(today){
 }
 function saveSession(s){ safeSet(SESSION_KEY, JSON.stringify(s)); }
 function clearSession(){ try{ localStorage.removeItem(SESSION_KEY); }catch(e){} }
-
-// ---- Reminder helpers ----
-function reminderDue(now, prefs, todayDone){
-  if(!prefs.reminderOn || todayDone) return false;
-  const m = /^(\d{2}):(\d{2})$/.exec(prefs.reminderTime || '');
-  if(!m) return false;
-  return now.getHours()*60 + now.getMinutes() >= Number(m[1])*60 + Number(m[2]);
-}
-function icsEscape(t){ return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'); }
-function foldIcsLine(line){                                   // RFC 5545: max 75 octets per line
-  const enc = new TextEncoder(); let out = '', cur = '', bytes = 0;
-  for(const ch of line){
-    const b = enc.encode(ch).length;
-    if(bytes + b > 75){ out += cur + '\r\n '; cur = ''; bytes = 1; }
-    cur += ch; bytes += b;
-  }
-  return out + cur;
-}
-function icsLocal(d, minutes){
-  return d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate()) + 'T' + pad2(Math.floor(minutes/60)) + pad2(minutes%60) + '00';
-}
-function nextReminderStart(timeStr, now){
-  const m = /^(\d{2}):(\d{2})$/.exec(timeStr);
-  const mins = Number(m[1])*60 + Number(m[2]);
-  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  if(now.getHours()*60 + now.getMinutes() >= mins) day.setDate(day.getDate()+1);
-  return { day, mins, endMins: Math.min(mins + 15, 1439) };
-}
-const REMINDER_TITLE = 'ถึงเวลาสวดมนต์อิติปิโส';
-const REMINDER_DESC = 'สวดอิติปิโสตามอายุ แล้วเปิดแอพเพื่อนับรอบและติ๊กวันนี้';
-function buildIcs(timeStr, now, tx){
-  tx = tx || { title: REMINDER_TITLE, desc: REMINDER_DESC };
-  const r = nextReminderStart(timeStr, now);
-  const stamp = now.getUTCFullYear() + pad2(now.getUTCMonth()+1) + pad2(now.getUTCDate()) + 'T' + pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
-  const lines = [
-    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//itipiso-chanting-counter//TH','CALSCALE:GREGORIAN','METHOD:PUBLISH',
-    'BEGIN:VEVENT',
-    'UID:itipiso-daily-reminder@itipiso-chanting-counter',
-    'DTSTAMP:' + stamp,
-    'DTSTART:' + icsLocal(r.day, r.mins),
-    'DTEND:' + icsLocal(r.day, r.endMins),
-    'RRULE:FREQ=DAILY',
-    'SUMMARY:' + icsEscape(tx.title),
-    'DESCRIPTION:' + icsEscape(tx.desc),
-    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + icsEscape(tx.title),'TRIGGER:PT0M','END:VALARM',
-    'END:VEVENT','END:VCALENDAR'
-  ];
-  return lines.map(foldIcsLine).join('\r\n') + '\r\n';
-}
-function buildGcalUrl(timeStr, now, tz, tx){
-  tx = tx || { title: REMINDER_TITLE, desc: REMINDER_DESC };
-  const r = nextReminderStart(timeStr, now);
-  const q = [
-    'action=TEMPLATE',
-    'text=' + encodeURIComponent(tx.title),
-    'details=' + encodeURIComponent(tx.desc),
-    'dates=' + icsLocal(r.day, r.mins) + '/' + icsLocal(r.day, r.endMins),
-    'recur=' + encodeURIComponent('RRULE:FREQ=DAILY')
-  ];
-  if(tz) q.push('ctz=' + encodeURIComponent(tz));
-  return 'https://calendar.google.com/calendar/render?' + q.join('&');
-}
 
 // ---- Month summary for the shareable card ----
 function monthSummary(progress, year, month, today){
@@ -1358,7 +1273,6 @@ function t(th, vars){
 function nd(n){ return lang === 'en' ? (n + (n === 1 ? ' day' : ' days')) : (n + ' วัน'); }
 function yearLabel(y){ return lang === 'en' ? y : y + 543; }
 function locale(){ return lang === 'en' ? 'en-GB' : 'th-TH'; }
-function remTexts(){ return { title: t(REMINDER_TITLE), desc: t(REMINDER_DESC) }; }
 Object.assign(EN, {
   '🔊 เสียงนำสวด':'🔊 Guided chanting audio','เสียงนำสวด':'Guided chanting audio','ฟังเสียงนำสวด':'Play guided chant','หยุดชั่วคราว':'Pause','เล่นต่อ':'Resume','หยุด':'Stop',
   'ความเร็วเสียง':'Playback speed','ตัวเลือกเสียง':'Audio options','นับรอบให้อัตโนมัติเมื่อเสียงจบ':'Count the round automatically when audio ends','เล่นต่อเนื่องจนครบรอบ':'Keep playing until today\'s rounds are done',
@@ -1744,7 +1658,6 @@ chantBtn.addEventListener('click', ()=>{
   }
 
   persistSession();
-  checkReminder();
   renderChantUI();
   announce(currentCount >= targetRounds ? t('สวดครบแล้ววันนี้!') : t('สวดแล้ว {a} จาก {b} รอบ', { a:currentCount, b:targetRounds }));
 });
@@ -2199,54 +2112,7 @@ if('mediaSession' in navigator){
 }
 renderAudioUI();
 
-/* ===== Reminder ===== */
-const reminderBanner = document.getElementById('reminderBanner');
-const remToggle = document.getElementById('remToggle');
-const remTime = document.getElementById('remTime');
-const remStatus = document.getElementById('remStatus');
-const remGcalLink = document.getElementById('remGcalLink');
-function setRemStatus(msg, isErr){ remStatus.textContent = msg; remStatus.className = 'backup-status ' + (isErr ? 'err' : 'ok'); }
-function isTodayDone(){
-  const m = monthlyProgress[getMonthKey(new Date())];
-  return !!(m && m[getCurrentDay()]);
-}
-function checkReminder(){
-  const now = new Date(), today = localDateStr(now);
-  const due = reminderDue(now, prefs, isTodayDone());
-  reminderBanner.style.display = (due && prefs.dismissedDate !== today) ? 'flex' : 'none';
-  if(due && prefs.notifiedDate !== today && 'Notification' in window && Notification.permission === 'granted'){
-    try{ const tx = remTexts(); new Notification(tx.title, { body: tx.desc }); }catch(e){}
-    prefs.notifiedDate = today; savePrefs(prefs);
-  }
-}
-function syncReminderUI(){
-  remToggle.checked = prefs.reminderOn;
-  remTime.value = prefs.reminderTime;
-  let tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
-  remGcalLink.href = buildGcalUrl(prefs.reminderTime, new Date(), tz, remTexts());
-}
-remToggle.addEventListener('change', ()=>{ prefs.reminderOn = remToggle.checked; savePrefs(prefs); checkReminder(); setRemStatus(t(prefs.reminderOn ? 'เปิดการเตือนในแอพแล้ว' : 'ปิดการเตือนในแอพแล้ว'), false); });
-remTime.addEventListener('change', ()=>{
-  if(/^([01]\d|2[0-3]):[0-5]\d$/.test(remTime.value)){ prefs.reminderTime = remTime.value; prefs.notifiedDate = null; savePrefs(prefs); syncReminderUI(); checkReminder(); }
-});
-document.getElementById('reminderDismissBtn').addEventListener('click', ()=>{ prefs.dismissedDate = localDateStr(new Date()); savePrefs(prefs); checkReminder(); });
-document.getElementById('remIcsBtn').addEventListener('click', ()=>{
-  try{
-    const blob = new Blob([buildIcs(prefs.reminderTime, new Date(), remTexts())], { type:'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'itipiso-reminder.ics';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url), 2000);
-    setRemStatus(t('สร้างไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มเหตุการณ์ซ้ำรายวัน (ถ้าไม่มีไฟล์ขึ้นให้ใช้ปุ่ม Google Calendar)'), false);
-  }catch(e){ setRemStatus(t('สร้างไฟล์ไม่สำเร็จ ลองใช้ปุ่ม Google Calendar แทน'), true); }
-});
-document.getElementById('remNotifyBtn').addEventListener('click', async ()=>{
-  if(!('Notification' in window)){ setRemStatus(t('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน'), true); return; }
-  try{
-    const r = await Notification.requestPermission();
-    setRemStatus(r === 'granted' ? t('อนุญาตแล้ว จะแจ้งเตือนเมื่อแอพเปิดอยู่และถึงเวลา') : t('ยังไม่ได้รับอนุญาตการแจ้งเตือน'), r !== 'granted');
-  }catch(e){ setRemStatus(t('ขออนุญาตการแจ้งเตือนไม่สำเร็จ'), true); }
-});
+function syncInstallCard(){ document.getElementById('installCard').style.display = (installRow.style.display === 'block' || document.getElementById('iosHint').style.display === 'block') ? 'block' : 'none'; }
 
 /* ===== Shareable month card ===== */
 function drawSummaryCard(canvas, sum){
@@ -2320,17 +2186,17 @@ shareNativeBtn.addEventListener('click', async ()=>{
 /* ===== PWA: install + service worker (only on http/https) ===== */
 let deferredInstall = null;
 const installRow = document.getElementById('installRow');
-window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; installRow.style.display = 'block'; });
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall = e; installRow.style.display = 'block'; syncInstallCard(); });
 document.getElementById('installBtn').addEventListener('click', async ()=>{
   if(!deferredInstall) return;
   try{ deferredInstall.prompt(); await deferredInstall.userChoice; }catch(e){}
-  deferredInstall = null; installRow.style.display = 'none';
+  deferredInstall = null; installRow.style.display = 'none'; syncInstallCard();
 });
-window.addEventListener('appinstalled', ()=>{ installRow.style.display = 'none'; });
+window.addEventListener('appinstalled', ()=>{ installRow.style.display = 'none'; syncInstallCard(); });
 (function(){
   const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if(isIOS && !standalone) document.getElementById('iosHint').style.display = 'block';
+  if(isIOS && !standalone) { document.getElementById('iosHint').style.display = 'block'; syncInstallCard(); }
   if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     window.addEventListener('load', ()=>{ try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} });
   }
@@ -2365,8 +2231,8 @@ function setLang(l, persist){
   walkI18n();
   langBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
   updateGoalHint(); renderBadges(); renderWanPhra();
-  renderMonthHeader(); renderCalendarGrid(); renderChantUI(); renderChantText(); renderBackupInfo(); syncReminderUI();
-  backupStatus.textContent = ''; remStatus.textContent = '';
+  renderMonthHeader(); renderCalendarGrid(); renderChantUI(); renderChantText(); renderBackupInfo();
+  backupStatus.textContent = '';
   if(onboardEl.style.display !== 'none') obRender();
 }
 langBtns.forEach(b => b.addEventListener('click', ()=> setLang(b.dataset.lang)));
@@ -2468,7 +2334,7 @@ hapToggle.addEventListener('change', ()=>{ prefs.haptics = hapToggle.checked; sa
 
 /* ===== Collapsible cards (keeps the page short) ===== */
 (function(){
-  const defs = { stats:'#statsTitle', reminder:'#reminderCard h2', display:'#displayTitle', backup:'#backupTitle' };
+  const defs = { stats:'#statsTitle', display:'#displayTitle', backup:'#backupTitle' };
   const CHEV = '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   Object.keys(defs).forEach(key=>{
     const h = document.querySelector(defs[key]); if(!h) return;
@@ -2492,7 +2358,6 @@ renderMonthHeader();
 renderCalendarGrid();
 renderBackupInfo();
 renderChantText();
-syncReminderUI();
 applyDisplay();
 (function restoreSession(){
   if(prefs.age) ageInput.value = prefs.age;
@@ -2507,15 +2372,14 @@ applyDisplay();
     renderChantUI();
   }
 })();
-checkReminder();
 {
   const detected = (navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en';
   setLang(prefs.lang || detected, false);
   if(!prefs.onboarded) openOnboarding(!prefs.lang);
 }
-setInterval(()=>{ rolloverCheck(); checkReminder(); }, 30000);
+setInterval(()=>{ rolloverCheck(); }, 30000);
 if(recoveredOnLoad){ setStatus(t('พบข้อมูลหลักหาย/เสียหาย จึงกู้คืนจากสำรองอัตโนมัติให้แล้ว'), false); }
-document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ rolloverCheck(); renderMonthHeader(); renderCalendarGrid(); checkReminder(); } });
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ rolloverCheck(); renderMonthHeader(); renderCalendarGrid(); } });
 loadBackground();
 </script>
 </body>
