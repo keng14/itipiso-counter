@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="อิติปิโส" />
-<script>try{var __p=JSON.parse(localStorage.getItem('itipisoPrefs')||'null');if(__p&&[100,115,130,150,175].indexOf(__p.fontScale)>-1)document.documentElement.style.fontSize=__p.fontScale+'%';}catch(e){}</script>
+<script>try{var __p=JSON.parse(localStorage.getItem('itipisoPrefs')||'null');if(__p&&[100,115,130,150,175].indexOf(__p.fontScale)>-1)document.documentElement.style.fontSize=__p.fontScale+'%';var __d=__p&&__p.theme==='dark'||((!__p||!__p.theme)&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(__d&&!(__p&&__p.contrast===true))document.documentElement.classList.add('dk');}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" href="icons/icon-192.png" />
@@ -150,7 +150,7 @@
   .recite-box.metta{ background:#fdf2f8; border:2px solid #fbcfe8; color:#831843; }
 
   .popup-overlay{
-    position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:50;
+    position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:65;
     display:flex; align-items:center; justify-content:center; padding:16px;
   }
   .popup{ max-width:420px; width:100%; text-align:center; padding:32px; }
@@ -183,6 +183,111 @@
   .mode-btn small{ display:block; font-size:.75rem; font-weight:500; opacity:.85; }
   .mode-btn[aria-pressed="true"]{ background:linear-gradient(135deg,#8b5cf6,#7c3aed); border-color:#7c3aed; color:#fff; }
   .mode-btn:focus-visible{ outline:3px solid #a78bfa; outline-offset:2px; }
+
+  /* ===== Dark theme (html.dk) ===== */
+  html.dk{ color-scheme:dark; --color-foreground:#ede9fe; --color-muted-foreground:#c4b5fd; --color-card:#1e1633; --color-border:#3b2d63; --color-background:#120d1f; }
+  html.dk body{ background:linear-gradient(135deg,#120d1f,#1a1230); }
+  html.dk body.no-3d{ background:radial-gradient(circle at 50% 18%, rgba(124,58,237,.35), rgba(18,13,31,0) 55%), linear-gradient(135deg,#120d1f,#1a1230); background-attachment:fixed; }
+  html.dk #bg-canvas{ opacity:.6; }
+  html.dk .neu-card{ box-shadow:10px 10px 24px rgba(0,0,0,.45), -6px -6px 18px rgba(124,58,237,.08); }
+  html.dk .neu-inset{ box-shadow:inset 4px 4px 10px rgba(0,0,0,.45), inset -4px -4px 10px rgba(124,58,237,.12); }
+  html.dk h1, html.dk .ob-title, html.dk .ob-body, html.dk .stat-num, html.dk .font-row output, html.dk .chant-text, html.dk .backup-info, html.dk .ob-lang-btn, html.dk input[type="time"], html.dk .audio-panel,
+  html.dk [style*="color:#4c1d95"]{ color:#ede9fe !important; }
+  html.dk .subtitle, html.dk .cal-month, html.dk .cal-dow, html.dk .stat-unit, html.dk .stat-label, html.dk .week-dow, html.dk label, html.dk .icon-btn, html.dk .btn-soft, html.dk .mode-btn, html.dk .spd-btn, html.dk .help-btn, html.dk .lang-btn, html.dk .ob-icon,
+  html.dk [style*="color:#5b21b6"], html.dk [style*="color:#6d28d9"], html.dk [style*="color:#7c3aed"]{ color:#c4b5fd !important; }
+  html.dk .mode-btn[aria-pressed="true"], html.dk .spd-btn[aria-pressed="true"], html.dk .lang-btn[aria-pressed="true"]{ color:#fff !important; }
+  html.dk .cal-day.today{ background:#3b2d63; border-color:#8b5cf6; color:#ddd6fe; }
+  html.dk .cal-day, html.dk .week-dot{ background:#2a2142; color:#d1d5db; }
+  html.dk .cal-day.done, html.dk .week-dot.done{ background:linear-gradient(135deg,#34d399,#059669); color:#fff; }
+  html.dk .week-dot.today{ outline-color:#a78bfa; }
+  html.dk .chant-text, html.dk .stat-tile, html.dk .backup-info, html.dk .lang-seg, html.dk .audio-panel{ background:#261c42; border-color:#4a3a7a; }
+  html.dk .btn-soft{ background:#33275c; } html.dk .btn-soft:hover{ background:#3e3070; }
+  html.dk .btn-muted{ background:#2d2540; color:#d1d5db; } html.dk .btn-muted:hover{ background:#382f4f; }
+  html.dk .btn-primary:disabled{ background:#3a3350; color:#9ca3af; }
+  html.dk .icon-btn:hover{ background:#33275c; }
+  html.dk input[type="number"], html.dk input[type="time"]{ background:#1a1230; color:#ede9fe; border-color:#4a3a7a; }
+  html.dk .mode-btn, html.dk .spd-btn, html.dk .help-btn, html.dk .ob-lang-btn{ background:#1a1230; border-color:#4a3a7a; }
+  html.dk .ob-lang-btn:hover{ background:#33275c; }
+  html.dk .mode-btn[aria-pressed="true"], html.dk .spd-btn[aria-pressed="true"]{ background:linear-gradient(135deg,#8b5cf6,#7c3aed); border-color:#a78bfa; }
+  html.dk .recite-box.water{ background:#1e2247; border-color:#4338ca; color:#c7d2fe; }
+  html.dk .recite-box.metta{ background:#3a1a2e; border-color:#9d174d; color:#fbcfe8; }
+  html.dk .stats-msg, html.dk [style*="background:#ecfdf5"]{ background:#0f2a22 !important; border-color:#065f46 !important; color:#6ee7b7 !important; }
+  html.dk [style*="color:#065f46"]{ color:#6ee7b7 !important; }
+  html.dk .backup-warn, html.dk .rem-banner{ background:#3a2a0a; border-color:#92400e; color:#fcd34d; }
+  html.dk .rem-banner button{ color:#fcd34d; }
+  html.dk .backup-status.ok{ color:#6ee7b7; } html.dk .backup-status.err, html.dk .audio-now.err{ color:#fca5a5; }
+  html.dk .chant-part.playing{ background:#33265e; box-shadow:0 0 0 3px #a78bfa; }
+  html.dk .chant-part + .chant-part{ border-top-color:#4a3a7a; }
+  html.dk .ob-icon{ background:linear-gradient(135deg,#33275c,#12372c); }
+  html.dk .ob-dot{ background:#4a3a7a; } html.dk .ob-dot.on{ background:#a78bfa; }
+  html.dk [style*="height:12px"]{ background:#33275c !important; }
+  html.dk [style*="linear-gradient(90deg,#ede4fd"]{ background:linear-gradient(90deg,#2a1f4a,#0f2a22) !important; border-color:#6d4fc2 !important; }
+  html.dk [style*="border:2px solid #ddd0fb"], html.dk .share-img{ border-color:#4a3a7a !important; }
+  html.dk .btn:focus-visible, html.dk .icon-btn:focus-visible, html.dk input:focus-visible{ outline-color:#c4b5fd; }
+  html.dk .switch-row input[type="checkbox"]{ accent-color:#a78bfa; }
+  html.dk .popup-overlay{ background:rgba(0,0,0,.7); }
+  html.dk .collapse-head{ color:#ede9fe !important; }
+  /* goal / wan phra / tap mode / badges */
+  .goal-btn{ line-height:1.25; padding:6px 4px; }
+  .wp-today{ margin:0 0 16px; padding:10px 14px; border-radius:12px; background:#fffbeb; border:2px solid #fcd34d; color:#92400e; font-weight:700; text-align:center; }
+  .cal-day{ position:relative; }
+  .cal-day.wp::after{ content:''; position:absolute; top:4px; right:5px; width:9px; height:9px; border-radius:50%; background:#b45309; border:1.5px solid #fff; }
+  .wp-legend{ display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; margin:12px 0 0; }
+  .wp-dot{ display:inline-block; width:11px; height:11px; border-radius:50%; background:#b45309; border:1.5px solid #fff; box-shadow:0 0 0 1px #b45309; vertical-align:-1px; margin-right:6px; }
+  .tap-overlay{ position:fixed; inset:0; z-index:55; display:flex; flex-direction:column; background:linear-gradient(160deg,#4c1d95,#312e81 55%,#064e3b); color:#fff; padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); }
+  .tap-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; }
+  .tap-top .btn{ min-height:48px; }
+  .tap-top label{ display:flex; align-items:center; gap:10px; margin:0; color:#fff; font-weight:600; min-height:48px; }
+  .tap-top input[type="checkbox"]{ width:26px; height:26px; accent-color:#a78bfa; }
+  .tap-big{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border:0; background:transparent; color:#fff; font-family:inherit; cursor:pointer; padding:16px; text-align:center; -webkit-tap-highlight-color:transparent; }
+  .tap-big:focus-visible{ outline:4px solid #fbbf24; outline-offset:-8px; }
+  .tap-num{ font-size:min(34vw,9rem); font-weight:800; line-height:1; }
+  .tap-of{ font-size:1.6rem; font-weight:600; }
+  .tap-hint{ font-size:1.1rem; opacity:.95; max-width:22em; }
+  .tap-big.pulse .tap-num{ animation:tapPulse .25s ease; }
+  @keyframes tapPulse{ 0%{ transform:scale(1); } 40%{ transform:scale(1.12); } 100%{ transform:scale(1); } }
+  .badge-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+  .badge-tile{ min-width:0; border:2px dashed #9ca3af; border-radius:12px; padding:10px 4px; text-align:center; color:#4b5563; background:transparent; font-family:inherit; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .badge-tile.earned{ border:2px solid #7c3aed; background:#f5f0ff; color:#4c1d95; cursor:pointer; }
+  .badge-tile .bt-n{ font-weight:800; font-size:1rem; }
+  .badge-tile .bt-s{ font-size:.78rem; line-height:1.3; }
+  .badge-tile:focus-visible{ outline:3px solid #a78bfa; outline-offset:2px; }
+  .badge-tile svg{ width:44px; height:44px; }
+  .badge-big{ width:120px; height:120px; margin:0 auto 12px; }
+  html.dk .wp-today{ background:#3a2a0a; border-color:#92400e; color:#fcd34d; }
+  html.dk .cal-day.wp::after{ background:#fbbf24; border-color:#1a1230; }
+  html.dk .wp-dot{ background:#fbbf24; border-color:#1a1230; box-shadow:0 0 0 1px #fbbf24; }
+  html.dk .badge-tile{ border-color:#6b7280; color:#d1d5db; }
+  html.dk .badge-tile.earned{ background:#2a1f4a; border-color:#a78bfa; color:#ede9fe; }
+  body.hc .wp-today{ background:#fff !important; border:2px solid #000 !important; color:#000 !important; }
+  body.hc .cal-day.wp::after, body.hc .wp-dot{ background:#000 !important; border-color:#fff !important; box-shadow:0 0 0 1px #000; }
+  body.hc .badge-tile, body.hc .badge-tile.earned{ background:#fff !important; border:2px solid #000 !important; color:#000 !important; }
+  body.hc .tap-overlay{ background:#000 !important; }
+  .theme-seg{ margin:6px 0 16px; }
+  #fxCanvas{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:60; display:none; }
+  /* guided audio */
+  .audio-panel{ margin:0 0 20px; padding:14px; border-radius:12px; background:#f5f3ff; border:2px solid #ddd0fb; color:#3b0764; }
+  .audio-title{ margin:0 0 10px; font-size:1.05rem; }
+  .audio-main{ display:grid; grid-template-columns:1fr auto; gap:10px; }
+  .audio-main .btn{ min-height:48px; }
+  .spd-seg{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0 4px; }
+  .spd-btn{ min-height:44px; border:2px solid #ddd0fb; background:#fff; color:#5b21b6; border-radius:12px; font-family:inherit; font-size:1rem; font-weight:700; cursor:pointer; }
+  .spd-btn[aria-pressed="true"]{ background:#7c3aed; border-color:#7c3aed; color:#fff; }
+  .spd-btn:focus-visible, .audio-opts summary:focus-visible{ outline:3px solid #a78bfa; outline-offset:2px; }
+  .audio-lbl{ font-size:.85rem; font-weight:700; margin:8px 0 0; }
+  .audio-opts{ margin-top:6px; }
+  .audio-opts summary{ cursor:pointer; min-height:44px; display:flex; align-items:center; font-weight:700; }
+  .audio-opts .switch-row:last-child{ margin-bottom:0; }
+  .audio-opts .sub{ font-size:.8rem; opacity:.85; margin:-6px 0 12px; }
+  .audio-now{ min-height:1.4em; font-size:.95rem; margin:8px 0 0; font-weight:600; }
+  .audio-now.err{ color:#b91c1c; }
+  .listen-btn{ margin-top:12px; width:100%; }
+  .chant-part.playing{ background:#ede9fe; box-shadow:0 0 0 3px #7c3aed; border-radius:8px; }
+  body.hc .audio-panel{ background:#fff !important; border:2px solid #000 !important; color:#000 !important; }
+  body.hc .spd-btn{ background:#fff !important; color:#000 !important; border:2px solid #000 !important; }
+  body.hc .spd-btn[aria-pressed="true"]{ background:#000 !important; color:#fff !important; }
+  body.hc .audio-now.err{ color:#000 !important; text-decoration:underline; }
+  body.hc .chant-part.playing{ background:#fff !important; box-shadow:0 0 0 4px #000 !important; }
   .chant-part + .chant-part{ margin-top:14px; padding-top:14px; border-top:1px dashed #c4b5fd; }
   .chant-part-label{ display:inline-block; font-size:.78rem; font-weight:700; color:#fff; background:#7c3aed; border-radius:999px; padding:2px 12px; margin-bottom:6px; }
   .rem-banner{ display:none; align-items:center; gap:10px; background:#fffbeb; border:2px solid #fcd34d; color:#92400e; border-radius:12px; padding:12px 14px; margin-bottom:16px; font-weight:600; line-height:1.5; }
@@ -235,6 +340,7 @@
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <main class="wrap" id="main" tabindex="-1">
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
   <div class="sr-only" id="liveAnnounce" role="status" aria-live="polite"></div>
 
   <header class="app-header" style="text-align:center; margin:32px 0;">
@@ -262,13 +368,30 @@
   </div>
 
   <div class="col-main">
+  <p class="wp-today" id="wpToday" style="display:none;" role="status"></p>
   <!-- Start screen -->
   <div class="neu-card" id="startScreen" style="padding:32px; margin-bottom:24px;">
     <h2 class="font-heading" style="text-align:center;color:#4c1d95;margin-top:0;">เริ่มต้นสวดมนต์</h2>
+    <div style="margin-bottom:20px;">
+      <div id="goalLbl" style="font-weight:600;color:#5b21b6;margin-bottom:6px;">เป้าหมายรอบต่อวัน</div>
+      <div class="spd-seg" role="group" aria-labelledby="goalLbl" style="margin-top:0;">
+        <button type="button" class="spd-btn goal-btn" data-goal="age" aria-pressed="true">ตามอายุ</button>
+        <button type="button" class="spd-btn goal-btn" data-goal="custom" aria-pressed="false">กำหนดเอง</button>
+        <button type="button" class="spd-btn goal-btn" data-goal="108" aria-pressed="false">108 รอบ</button>
+      </div>
+    </div>
     <div style="margin-bottom:24px;">
-      <label for="ageInput">กรอกอายุของคุณ</label>
-      <input type="number" id="ageInput" placeholder="เช่น 25" min="1" max="120" />
+      <div id="ageBlock">
+        <label for="ageInput">กรอกอายุของคุณ</label>
+        <input type="number" id="ageInput" placeholder="เช่น 25" min="1" max="120" />
+      </div>
+      <div id="customBlock" style="display:none;">
+        <label for="customInput">จำนวนรอบต่อวัน (1–1000)</label>
+        <input type="number" id="customInput" placeholder="เช่น 9" min="1" max="1000" />
+      </div>
       <p id="ageHint" style="font-size:.9rem;color:#7c3aed;margin-top:8px;">จะสวด 0 รอบตามอายุของคุณ</p>
+      <div class="switch-row" style="margin-top:12px;"><label for="wpSwitch" style="margin:0;">วันพระสวด 108 รอบ</label><input type="checkbox" id="wpSwitch" /></div>
+      <p class="hint" style="margin:-6px 0 0;">ถ้าวันนั้นเป็นวันพระ เป้าหมายจะเป็นอย่างน้อย 108 รอบ (มีข้อมูลวันพระปี 2569–2570)</p>
     </div>
     <div style="margin-bottom:24px;">
       <div style="font-weight:600;color:#5b21b6;margin-bottom:6px;" id="modeLabelStart">เลือกบทสวด</div>
@@ -314,14 +437,37 @@
       <div id="chantParts"></div>
     </div>
 
+    <section class="audio-panel" id="audioPanel" aria-labelledby="audioTitle">
+      <h3 class="font-heading audio-title" id="audioTitle">🔊 เสียงนำสวด</h3>
+      <div class="audio-main">
+        <button type="button" class="btn btn-soft" id="audioPlayBtn"><span id="audioPlayLbl">ฟังเสียงนำสวด</span></button>
+        <button type="button" class="btn btn-muted" id="audioStopBtn" disabled>หยุด</button>
+      </div>
+      <p class="audio-lbl" id="spdLbl">ความเร็วเสียง</p>
+      <div class="spd-seg" role="group" aria-labelledby="spdLbl">
+        <button type="button" class="spd-btn" data-speed="0.75" aria-pressed="false">0.75×</button>
+        <button type="button" class="spd-btn" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" class="spd-btn" data-speed="1.25" aria-pressed="false">1.25×</button>
+      </div>
+      <details class="audio-opts">
+        <summary>ตัวเลือกเสียง</summary>
+        <div class="switch-row"><label for="audAuto" style="margin:0;">นับรอบให้อัตโนมัติเมื่อเสียงจบ</label><input type="checkbox" id="audAuto" /></div>
+        <div class="switch-row"><label for="audRepeat" style="margin:0;">เล่นต่อเนื่องจนครบรอบ</label><input type="checkbox" id="audRepeat" /></div>
+        <p class="sub" id="audRepeatHint">ต้องเปิด "นับรอบให้อัตโนมัติ" ก่อน</p>
+        <div class="switch-row"><label for="audBell" style="margin:0;">เสียงระฆังเมื่อจบรอบ</label><input type="checkbox" id="audBell" /></div>
+      </details>
+      <p class="audio-now" id="audioNow"></p>
+    </section>
+
     <div style="display:flex; flex-direction:column; gap:12px;">
+      <button class="btn btn-soft" id="tapModeBtn" type="button">🖐 โหมดแตะนับเต็มจอ</button>
       <button class="btn btn-primary" id="chantBtn">สวดครบ 1 รอบ</button>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
         <button class="btn btn-soft" id="resetBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
           เริ่มใหม่
         </button>
-        <button class="btn btn-muted" id="newSessionBtn">เปลี่ยนอายุ</button>
+        <button class="btn btn-muted" id="newSessionBtn">เปลี่ยนเป้าหมาย</button>
       </div>
     </div>
 
@@ -333,11 +479,13 @@
         <h3 class="font-heading" style="margin-top:0;">💧 บทกรวดน้ำ</h3>
         <p style="font-size:1.1rem;">อิทัง เม ญาตีนัง โหตุ สุขิตา โหนตุ ญาตะโย</p>
         <p style="font-size:.85rem; font-style:italic; margin-bottom:0;">"ขออานิสงส์นี้จงสำเร็จแก่ญาติทั้งหลาย ขอญาติทั้งหลายจงเป็นสุข"</p>
+        <button type="button" class="btn btn-soft listen-btn" data-extra="kroatnam"><span class="listen-lbl">▶ ฟังเสียง</span></button>
       </div>
       <div class="recite-box metta">
         <h3 class="font-heading" style="margin-top:0;">💖 บทแผ่เมตตา</h3>
         <p style="font-size:1.1rem;">สัพเพ สัตตา อะเวรา โหนตุ อัพยาปัชฌา โหนตุ อะนีฆา โหนตุ สุขี อัตตานัง ปะริหะรันตุ</p>
         <p style="font-size:.85rem; font-style:italic; margin-bottom:0;">"ขอสัตว์ทั้งหลายจงเป็นสุข ปราศจากเวร ปราศจากทุกข์ภัย"</p>
+        <button type="button" class="btn btn-soft listen-btn" data-extra="metta"><span class="listen-lbl">▶ ฟังเสียง</span></button>
       </div>
     </div>
   </div>
@@ -375,6 +523,7 @@
       <div class="cal-dow">พ.</div><div class="cal-dow">พฤ.</div><div class="cal-dow">ศ.</div><div class="cal-dow">ส.</div>
     </div>
     <div class="cal-grid" id="calGrid"></div>
+    <p class="hint wp-legend" id="wpLegend"><span><span class="wp-dot" aria-hidden="true"></span><span id="wpLegendTxt">วันพระ</span></span><span id="wpNext"></span></p>
     <button class="btn btn-soft" id="shareMonthBtn" style="margin-top:14px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
       สร้างภาพสรุปเดือนนี้เพื่อแชร์
@@ -390,6 +539,8 @@
     <div class="stats-grid" id="statsGrid"></div>
     <div id="statsSince" class="stats-since"></div>
     <div class="week-strip" id="weekStrip" role="list" aria-label="7 วันล่าสุด"></div>
+    <div class="hint" id="badgeLbl" style="font-weight:700; margin-bottom:6px;">ป้ายความสำเร็จ</div>
+    <div class="badge-row" id="badgeRow" role="list" aria-labelledby="badgeLbl"></div>
     <div id="statsMsg" class="stats-msg" role="status" aria-live="polite"></div>
   </section>
 
@@ -430,6 +581,14 @@
         <output id="fontValue" aria-live="polite">100%</output>
         <button class="btn btn-soft" id="fontUp2" type="button" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
         <button class="btn btn-muted" id="fontReset" type="button">ค่าเริ่มต้น</button>
+      </div>
+    </div>
+    <div style="margin-bottom:4px;">
+      <div id="themeLbl" style="font-weight:600;color:#5b21b6;">ธีมสี</div>
+      <div class="spd-seg theme-seg" role="group" aria-labelledby="themeLbl">
+        <button type="button" class="spd-btn theme-btn" data-theme="auto" aria-pressed="true">ตามระบบ</button>
+        <button type="button" class="spd-btn theme-btn" data-theme="light" aria-pressed="false">สว่าง</button>
+        <button type="button" class="spd-btn theme-btn" data-theme="dark" aria-pressed="false">มืด</button>
       </div>
     </div>
     <div class="switch-row"><label for="hcToggle" style="margin:0;">โหมดความคมชัดสูง</label><input type="checkbox" id="hcToggle" /></div>
@@ -506,6 +665,28 @@
       <button class="btn btn-muted" id="shareCloseBtn" type="button">ปิด</button>
     </div>
     <p class="hint" style="margin:10px 0 0;">ถ้าปุ่มบันทึกใช้ไม่ได้ ให้กดค้างที่รูปแล้วเลือกบันทึกรูปภาพ</p>
+  </div>
+</div>
+
+<!-- Tap counter -->
+<div class="tap-overlay" id="tapOverlay" style="display:none;" role="dialog" aria-modal="true" aria-label="โหมดแตะนับเต็มจอ">
+  <div class="tap-top">
+    <button class="btn btn-muted" id="tapExit" type="button">ออก</button>
+    <label for="tapTick"><input type="checkbox" id="tapTick" /> เสียงติ๊กเมื่อนับ</label>
+  </div>
+  <button type="button" class="tap-big" id="tapBig"><span class="tap-num" id="tapNum" aria-hidden="true">0</span><span class="tap-of" id="tapOf" aria-hidden="true"></span><span class="tap-hint" id="tapHint">แตะที่ใดก็ได้บนหน้าจอเพื่อนับ 1 รอบ</span></button>
+</div>
+
+<!-- New badge -->
+<div class="popup-overlay" id="badgeOverlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="badgeTitle">
+  <div class="neu-card popup">
+    <div class="badge-big" id="badgeBig" aria-hidden="true"></div>
+    <h2 class="font-heading" id="badgeTitle" style="margin:0 0 8px; color:#4c1d95; font-size:1.4rem;">ได้รับป้ายใหม่!</h2>
+    <p id="badgeText" style="margin:0 0 18px; color:#4c1d95;"></p>
+    <div class="backup-grid">
+      <button class="btn btn-primary full" id="badgeShareBtn" type="button">แชร์ป้าย</button>
+      <button class="btn btn-muted full" id="badgeCloseBtn" type="button">ปิด</button>
+    </div>
   </div>
 </div>
 
@@ -829,7 +1010,7 @@ function pad2(n){ return String(n).padStart(2,'0'); }
 function localDateStr(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
 const FONT_STEPS = [100,115,130,150,175];
 function sanitizePrefs(o){
-  const p = { age:null, mode:'short', reminderOn:false, reminderTime:'06:00', dismissedDate:null, notifiedDate:null, lang:null, onboarded:false, fontScale:100, contrast:null, reduceMotion:null, haptics:true, openCards:{ stats:true, reminder:false, backup:false, display:false } };
+  const p = { age:null, mode:'short', reminderOn:false, reminderTime:'06:00', dismissedDate:null, notifiedDate:null, lang:null, onboarded:false, fontScale:100, contrast:null, reduceMotion:null, theme:null, goalMode:'age', customTarget:null, wanPhraBig:false, tapTick:true, badges:{}, haptics:true, audioSpeed:1, audioAuto:false, audioRepeat:false, audioBell:true, openCards:{ stats:true, reminder:false, backup:false, display:false } };
   if(o && typeof o === 'object'){
     const a = Number(o.age);
     if(Number.isInteger(a) && a >= 1 && a <= 120) p.age = a;
@@ -840,7 +1021,17 @@ function sanitizePrefs(o){
     if(FONT_STEPS.indexOf(o.fontScale) > -1) p.fontScale = o.fontScale;
     if(typeof o.contrast === 'boolean') p.contrast = o.contrast;
     if(typeof o.reduceMotion === 'boolean') p.reduceMotion = o.reduceMotion;
+    if(o.theme === 'light' || o.theme === 'dark') p.theme = o.theme;
+    if(o.goalMode === 'custom' || o.goalMode === '108') p.goalMode = o.goalMode;
+    const ct = Number(o.customTarget); if(Number.isInteger(ct) && ct >= 1 && ct <= 1000) p.customTarget = ct;
+    p.wanPhraBig = o.wanPhraBig === true;
+    if(o.tapTick === false) p.tapTick = false;
+    if(o.badges && typeof o.badges === 'object'){ BADGE_STEPS.forEach(n => { const v = o.badges[n]; if(typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) p.badges[n] = v; }); }
     if(o.haptics === false) p.haptics = false;
+    if([0.75,1,1.25].indexOf(o.audioSpeed) > -1) p.audioSpeed = o.audioSpeed;
+    p.audioAuto = o.audioAuto === true;
+    p.audioRepeat = o.audioRepeat === true && p.audioAuto;
+    if(o.audioBell === false) p.audioBell = false;
     p.onboarded = o.onboarded === true;
     if(o.openCards && typeof o.openCards === 'object') Object.keys(p.openCards).forEach(k => { if(typeof o.openCards[k] === 'boolean') p.openCards[k] = o.openCards[k]; });
     ['dismissedDate','notifiedDate'].forEach(k => { if(typeof o[k] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o[k])) p[k] = o[k]; });
@@ -854,7 +1045,7 @@ function savePrefs(p){ safeSet(PREFS_KEY, JSON.stringify(sanitizePrefs(p))); }
 function sanitizeSession(o, todayStr){
   if(!o || typeof o !== 'object' || o.date !== todayStr) return null;      // only today's session is restored
   const t = Number(o.target), c = Number(o.count);
-  if(!Number.isInteger(t) || t < 1 || t > 120 || !Number.isInteger(c) || c < 0 || c > t) return null;
+  if(!Number.isInteger(t) || t < 1 || t > 1000 || !Number.isInteger(c) || c < 0 || c > t) return null;
   return { date: todayStr, target: t, count: c };
 }
 function loadSession(today){
@@ -939,6 +1130,41 @@ function monthSummary(progress, year, month, today){
   const isCurrent = today.getFullYear() === year && today.getMonth()+1 === month;
   return { year, month, total, done, pct: Math.round(done/total*100), longest, days,
            firstDow: new Date(year, month-1, 1).getDay(), isCurrent, todayDay: isCurrent ? today.getDate() : null };
+}
+/* Buddhist observance days (wan phra) and major holy days.
+   Sources: Thai PBS (2569/2026), Kapook / patithinthai.com / mondeedee.com (2570/2027). Covers 2026-2027 only; update yearly. */
+const WAN_PHRA_RAW = {
+  2026:'1/3 1/11 1/18 1/26 2/2 2/10 2/16 2/24 3/3 3/11 3/18 3/26 4/2 4/10 4/16 4/24 5/1 5/9 5/16 5/24 5/31 6/8 6/14 6/22 6/29 7/7 7/14 7/22 7/29 8/6 8/13 8/21 8/28 9/5 9/11 9/19 9/26 10/4 10/11 10/19 10/26 11/3 11/9 11/17 11/24 12/2 12/9 12/17 12/24',
+  2027:'1/1 1/7 1/15 1/22 1/30 2/6 2/14 2/21 3/1 3/7 3/15 3/22 3/30 4/6 4/14 4/21 4/29 5/5 5/13 5/20 5/28 6/4 6/12 6/19 6/27 7/3 7/11 7/18 7/26 8/2 8/10 8/17 8/25 8/31 9/8 9/15 9/23 9/30 10/8 10/15 10/23 10/29 11/6 11/13 11/21 11/28 12/6 12/13 12/21 12/27'
+};
+const HOLY_DAYS = {
+  '2026-03-03':'มาฆบูชา','2026-05-31':'วิสาขบูชา','2026-06-08':'อัฏฐมีบูชา','2026-07-29':'อาสาฬหบูชา','2026-07-30':'วันเข้าพรรษา','2026-10-26':'วันออกพรรษา',
+  '2027-02-21':'มาฆบูชา','2027-05-20':'วิสาขบูชา','2027-05-28':'อัฏฐมีบูชา','2027-07-18':'อาสาฬหบูชา','2027-07-19':'วันเข้าพรรษา','2027-10-15':'วันออกพรรษา'
+};
+const WAN_PHRA_SET = new Set();
+Object.keys(WAN_PHRA_RAW).forEach(y => WAN_PHRA_RAW[y].split(' ').forEach(md => { const a = md.split('/'); WAN_PHRA_SET.add(y + '-' + String(a[0]).padStart(2,'0') + '-' + String(a[1]).padStart(2,'0')); }));
+const WAN_PHRA_YEARS = Object.keys(WAN_PHRA_RAW).map(Number);
+function wanPhraInfo(y, m, d){
+  const k = y + '-' + String(m).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+  const wp = WAN_PHRA_SET.has(k), name = HOLY_DAYS[k] || null;
+  return (wp || name) ? { wp: wp, name: name } : null;
+}
+function nextWanPhra(from){                       // first wan phra strictly after `from` (local date), or null if beyond the data
+  const d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  for(let i = 1; i <= 400; i++){
+    d.setDate(d.getDate() + 1);
+    const info = wanPhraInfo(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    if(info && info.wp) return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  return null;
+}
+const BADGE_STEPS = [7, 30, 100];
+function baseGoalOf(prefs){ return prefs.goalMode === '108' ? 108 : (prefs.goalMode === 'custom' ? (prefs.customTarget || 0) : (prefs.age || 0)); }
+function goalForDate(prefs, date){
+  let g = baseGoalOf(prefs);
+  const info = wanPhraInfo(date.getFullYear(), date.getMonth() + 1, date.getDate());
+  if(prefs.wanPhraBig && info && info.wp) g = Math.max(g, 108);
+  return g;
 }
 /* ===== BACKUP-CORE END ===== */
 /* ===== i18n (Thai is the source language; English looks the Thai text up as a key) ===== */
@@ -1133,6 +1359,27 @@ function nd(n){ return lang === 'en' ? (n + (n === 1 ? ' day' : ' days')) : (n +
 function yearLabel(y){ return lang === 'en' ? y : y + 543; }
 function locale(){ return lang === 'en' ? 'en-GB' : 'th-TH'; }
 function remTexts(){ return { title: t(REMINDER_TITLE), desc: t(REMINDER_DESC) }; }
+Object.assign(EN, {
+  '🔊 เสียงนำสวด':'🔊 Guided chanting audio','เสียงนำสวด':'Guided chanting audio','ฟังเสียงนำสวด':'Play guided chant','หยุดชั่วคราว':'Pause','เล่นต่อ':'Resume','หยุด':'Stop',
+  'ความเร็วเสียง':'Playback speed','ตัวเลือกเสียง':'Audio options','นับรอบให้อัตโนมัติเมื่อเสียงจบ':'Count the round automatically when audio ends','เล่นต่อเนื่องจนครบรอบ':'Keep playing until today\'s rounds are done',
+  'ต้องเปิด "นับรอบให้อัตโนมัติ" ก่อน':'Turn on automatic counting first','เสียงระฆังเมื่อจบรอบ':'Bell at the end of each round',
+  '▶ ฟังเสียง':'▶ Listen','■ หยุดฟัง':'■ Stop listening','บทกรวดน้ำ':'Water-pouring verse','บทแผ่เมตตา':'Loving-kindness verse',
+  'กำลังเล่น: {name} ({a}/{b})':'Playing: {name} ({a}/{b})','หยุดชั่วคราว: {name} ({a}/{b})':'Paused: {name} ({a}/{b})','กำลังเล่น: {name}':'Playing: {name}','หยุดชั่วคราว: {name}':'Paused: {name}',
+  'เล่นเสียงไม่ได้ ลองกดอีกครั้ง หรือเชื่อมต่ออินเทอร์เน็ตเพื่อโหลดเสียงครั้งแรก':'Could not play the audio. Try again, or connect to the internet so it can load the first time.','เล่นเสียงไม่ได้':'Could not play the audio',
+  'หยุดเสียงแล้ว':'Audio stopped','รอบถัดไปใน 3 วินาที':'Next round in 3 seconds','เสียงจบแล้ว ครบรอบวันนี้แล้ว':'Audio finished. Today\'s rounds are complete.','เสียงจบแล้ว':'Audio finished','นับรอบสวดอิติปิโส':'Itipiso chant counter'
+});
+Object.assign(EN, { 'ธีมสี':'Color theme','ตามระบบ':'System','สว่าง':'Light','มืด':'Dark' });
+Object.assign(EN, {
+ 'เป้าหมายรอบต่อวัน':'Daily round goal','ตามอายุ':'By age','กำหนดเอง':'Custom','108 รอบ':'108 rounds','จำนวนรอบต่อวัน (1–1000)':'Rounds per day (1–1000)','เช่น 9':'e.g. 9',
+ 'จะสวด {n} รอบต่อวัน':'You will chant {n} rounds a day','จะสวด 108 รอบต่อวัน (ใช้เวลานาน แนะนำโหมดแตะนับหรือเสียงนำสวดต่อเนื่อง)':'You will chant 108 rounds a day (it takes a while — tap mode or continuous guided audio helps)','วันนี้วันพระ เป้าหมายเป็น 108 รอบ':'today is Wan Phra, so the goal is 108 rounds',
+ 'วันพระสวด 108 รอบ':'Chant 108 rounds on Wan Phra','ถ้าวันนั้นเป็นวันพระ เป้าหมายจะเป็นอย่างน้อย 108 รอบ (มีข้อมูลวันพระปี 2569–2570)':'If the day is a Wan Phra (Buddhist observance day) the goal becomes at least 108 rounds (data covers 2026–2027).',
+ 'เปลี่ยนเป้าหมาย':'Change goal','🖐 โหมดแตะนับเต็มจอ':'🖐 Full-screen tap mode','โหมดแตะนับเต็มจอ':'Full-screen tap mode','ออก':'Exit','เสียงติ๊กเมื่อนับ':'Tick sound when counting','แตะที่ใดก็ได้บนหน้าจอเพื่อนับ 1 รอบ':'Tap anywhere on the screen to count 1 round','สวดครบแล้ววันนี้ 🙏':'Today’s chanting is complete 🙏',
+ 'แตะเพื่อนับ 1 รอบ ตอนนี้ {a} จาก {b} รอบ':'Tap to count 1 round. Now {a} of {b} rounds','สวดครบแล้ววันนี้ {a} จาก {b} รอบ':'Today’s chanting is complete: {a} of {b} rounds',
+ 'วันพระ':'Wan Phra (Buddhist observance day)','วันนี้เป็นวันพระ':'Today is Wan Phra','วันนี้':'Today','วันพระถัดไป: {d}':'Next Wan Phra: {d}','ยังไม่มีข้อมูลวันพระของปีนี้ (มีเฉพาะ ค.ศ. 2026–2027)':'No Wan Phra data for this year (only 2026–2027)',
+ 'มาฆบูชา':'Makha Bucha','วิสาขบูชา':'Visakha Bucha','อัฏฐมีบูชา':'Atthami Bucha','อาสาฬหบูชา':'Asalha Bucha','วันเข้าพรรษา':'Khao Phansa (start of Buddhist Lent)','วันออกพรรษา':'Ok Phansa (end of Buddhist Lent)',
+ 'ป้ายความสำเร็จ':'Achievement badges','ได้แล้ว ✓':'Earned ✓','อีก {n}':'{n} to go','ป้ายต่อเนื่อง {n} ได้รับแล้ว แตะเพื่อแชร์':'{n} streak badge earned — tap to share','ป้ายต่อเนื่อง {n} ยังไม่ได้ เหลืออีก {m}':'{n} streak badge not yet earned — {m} to go',
+ 'ได้รับป้ายใหม่!':'New badge!','สวดต่อเนื่องครบ {n} แล้ว สาธุ':'{n} streak reached. Sādhu!','แชร์ป้าย':'Share badge','ปิด':'Close','สวดต่อเนื่อง {n}':'{n} chanting streak','ป้ายความสำเร็จ · อิติปิโส':'Achievement badge · Itipiso','ป้ายสวดต่อเนื่อง {n}':'{n} chanting streak badge'
+});
 function walkI18n(){
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = []; while(w.nextNode()) nodes.push(w.currentNode);
@@ -1210,6 +1457,8 @@ const calGrid = document.getElementById('calGrid');
 const startScreen = document.getElementById('startScreen');
 const chantScreen = document.getElementById('chantScreen');
 const ageInput = document.getElementById('ageInput');
+const goalBtns = Array.from(document.querySelectorAll('.goal-btn'));
+const customInput = document.getElementById('customInput'), wpSwitch = document.getElementById('wpSwitch');
 const ageHint = document.getElementById('ageHint');
 const startBtn = document.getElementById('startBtn');
 
@@ -1271,6 +1520,7 @@ function renderStats(){
   else msg = t('ขาดช่วงไปแล้ว เริ่มนับใหม่วันนี้ได้เลย (สถิติสูงสุด {n} ยังอยู่ครบ)', { n:nd(st.longest) });
   if(st.nextGoal && st.total > 0){ msg += t(' · เป้าหมายถัดไป: ต่อเนื่อง {a} (อีก {b})', { a:nd(st.nextGoal), b:nd(st.nextGoal - st.current) }); }
   document.getElementById('statsMsg').textContent = msg;
+  renderBadges(st);
 }
 
 /* ----- Rendering ----- */
@@ -1314,9 +1564,28 @@ function renderCalendarGrid(){
     btn.setAttribute('aria-pressed', isDone ? 'true':'false');
     btn.setAttribute('aria-label', isDone ? t('วันที่ {d} สวดแล้ว', { d:day }) : (isToday ? t('วันที่ {d} วันนี้ ยังไม่สวด', { d:day }) : t('วันที่ {d} ยังไม่สวด', { d:day })));
     btn.innerHTML = '<span>'+day+'</span>' + (isDone ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '');
+    const wpi = wanPhraInfo(selectedMonth.getFullYear(), selectedMonth.getMonth()+1, day);
+    if(wpi){
+      btn.classList.add('wp');
+      btn.setAttribute('aria-label', btn.getAttribute('aria-label') + ' · ' + (wpi.wp ? t('วันพระ') : '') + (wpi.wp && wpi.name ? ' ' : '') + (wpi.name ? t(wpi.name) : ''));
+    }
     btn.addEventListener('click', () => toggleDay(day));
     calGrid.appendChild(btn);
   }
+  renderWanPhra();
+}
+function renderWanPhra(){
+  const now = new Date(), info = wanPhraInfo(now.getFullYear(), now.getMonth()+1, now.getDate());
+  const wt = document.getElementById('wpToday');
+  if(info){
+    wt.textContent = '🙏 ' + (info.wp ? t('วันนี้เป็นวันพระ') : t('วันนี้')) + (info.name ? ' · ' + t(info.name) : '');
+    wt.style.display = 'block';
+  } else wt.style.display = 'none';
+  const nx = nextWanPhra(now), wn = document.getElementById('wpNext');
+  const yr = selectedMonth.getFullYear();
+  if(nx) wn.textContent = t('วันพระถัดไป: {d}', { d: nx.toLocaleDateString(locale(), { weekday:'short', day:'numeric', month:'short' }) });
+  else wn.textContent = '';
+  if(WAN_PHRA_YEARS.indexOf(yr) < 0) wn.textContent = t('ยังไม่มีข้อมูลวันพระของปีนี้ (มีเฉพาะ ค.ศ. 2026–2027)');
 }
 
 function toggleDay(day){
@@ -1359,6 +1628,7 @@ function showMonthMilestone(m){
 
 function showMonthComplete(d){
   d = d || selectedMonth;
+  celebrate(true);
   const total = getDaysInMonth(d);
   monthCompleteCount.textContent = lang === 'en' ? t('ครบ {a}/{a} วัน', { a:total }) : 'ครบ ' + total + '/' + total + ' วัน';
   monthCompleteName.textContent = t('เดือน{m}', { m:getMonthName(d) }) ;
@@ -1368,6 +1638,7 @@ function showMonthComplete(d){
 
 function renderChantUI(){
   targetRoundsLabel.textContent = targetRounds;
+  if(typeof updateTap === 'function') updateTap();
   currentCountLabel.textContent = currentCount;
   const progress = targetRounds > 0 ? (currentCount/targetRounds)*100 : 0;
   const isComplete = currentCount === targetRounds && targetRounds > 0;
@@ -1411,21 +1682,21 @@ backToTodayBtn.addEventListener('click', ()=>{
   renderMonthHeader(); renderCalendarGrid();
 });
 
-ageInput.addEventListener('input', ()=>{
-  const v = parseInt(ageInput.value);
-  setAgeHint(v);
-  startBtn.disabled = !(v>0 && v<=120);
-});
+[ageInput, customInput].forEach(el => el.addEventListener('input', ()=>{ updateGoalHint(); startBtn.disabled = !inputGoal(); }));
+goalBtns.forEach(b => b.addEventListener('click', ()=>{ prefs.goalMode = b.dataset.goal; savePrefs(prefs); syncGoalUI(); }));
+wpSwitch.addEventListener('change', ()=>{ prefs.wanPhraBig = wpSwitch.checked; savePrefs(prefs); updateGoalHint(); });
 
 startBtn.addEventListener('click', ()=>{
-  const rounds = parseInt(ageInput.value);
-  if(rounds>0 && rounds<=120){
+  const base = inputGoal();
+  if(base > 0){
+    if(prefs.goalMode === 'age') prefs.age = base; else if(prefs.goalMode === 'custom') prefs.customTarget = base;
+    savePrefs(prefs);
+    const rounds = goalForDate(prefs, new Date());
     targetRounds = rounds;
     currentCount = 0;
     started = true;
     sceneState.progress = 0; sceneState.complete = false;
     sessionDate = localDateStr(new Date());
-    prefs.age = rounds; savePrefs(prefs);
     persistSession();
     startScreen.style.display = 'none';
     chantScreen.style.display = 'block';
@@ -1456,8 +1727,10 @@ chantBtn.addEventListener('click', ()=>{
     monthlyProgress[monthKey][today] = true;
     saveData();
     lastMilestone = 0;
+    checkBadges(true);
 
     dailyCelebration.style.display = 'block';
+    celebrate(false);
     vibrate([100,50,100,50,200]);
     setTimeout(()=>{ dailyCelebration.style.display = 'none'; }, 3000);
 
@@ -1479,6 +1752,7 @@ chantBtn.addEventListener('click', ()=>{
 resetBtn.addEventListener('click', ()=>{ resetConfirmOverlay.style.display = 'flex'; });
 cancelResetBtn.addEventListener('click', ()=>{ resetConfirmOverlay.style.display = 'none'; });
 confirmResetBtn.addEventListener('click', ()=>{
+  stopAudio();
   currentCount = 0;
   lastMilestone = 0;
   sceneState.progress = 0; sceneState.complete = false;
@@ -1489,6 +1763,7 @@ confirmResetBtn.addEventListener('click', ()=>{
 });
 
 newSessionBtn.addEventListener('click', ()=>{
+  stopAudio();
   started = false;
   targetRounds = 0;
   currentCount = 0;
@@ -1613,6 +1888,7 @@ function rolloverCheck(){
   const today = localDateStr(new Date());
   if(started && sessionDate && sessionDate !== today){
     currentCount = 0; lastMilestone = 0; sessionDate = today;
+    targetRounds = goalForDate(prefs, new Date()) || targetRounds;
     sceneState.progress = 0; sceneState.complete = false;
     persistSession(); renderChantUI();
   }
@@ -1631,8 +1907,297 @@ function renderChantText(){
     chantParts.appendChild(box);
   });
   modeBtns.forEach(b=> b.setAttribute('aria-pressed', b.dataset.mode === prefs.mode ? 'true' : 'false'));
+  if(typeof applyHighlight === 'function') applyHighlight();
 }
-modeBtns.forEach(b=> b.addEventListener('click', ()=>{ prefs.mode = b.dataset.mode; savePrefs(prefs); renderChantText(); }));
+modeBtns.forEach(b=> b.addEventListener('click', ()=>{ stopAudio(); prefs.mode = b.dataset.mode; savePrefs(prefs); renderChantText(); }));
+
+
+/* ===== Badges ===== */
+var BADGE_COL = { 7:['#34d399','#059669'], 30:['#a78bfa','#7c3aed'], 100:['#fcd34d','#d97706'] };
+function badgeSvg(n, gray){
+  const c = gray ? ['#d1d5db','#9ca3af'] : BADGE_COL[n], id = 'bg' + n + (gray ? 'g' : '');
+  return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs>' +
+    '<circle cx="50" cy="50" r="46" fill="url(#' + id + ')"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/>' +
+    '<path d="M50 24c4 8 12 10 12 18 0 6-5 10-12 10s-12-4-12-10c0-8 8-10 12-18z" fill="#fff" fill-opacity=".9"/>' +
+    '<text x="50" y="76" text-anchor="middle" font-size="' + (n >= 100 ? 20 : 24) + '" font-weight="800" fill="#fff" font-family="Raleway,sans-serif">' + n + '</text></svg>';
+}
+function renderBadges(st){
+  st = st || computeStats(monthlyProgress, new Date());
+  document.getElementById('badgeRow').innerHTML = BADGE_STEPS.map(n=>{
+    const got = !!prefs.badges[n], left = Math.max(0, n - st.current);
+    const nm = nd(n), status = got ? t('ได้แล้ว ✓') : t('อีก {n}', { n:nd(left) });
+    const lbl = got ? t('ป้ายต่อเนื่อง {n} ได้รับแล้ว แตะเพื่อแชร์', { n:nm }) : t('ป้ายต่อเนื่อง {n} ยังไม่ได้ เหลืออีก {m}', { n:nm, m:nd(left) });
+    const inner = badgeSvg(n, !got) + '<span class="bt-n">' + nm + '</span><span class="bt-s">' + status + '</span>';
+    return got ? '<div role="listitem" style="display:contents;"><button type="button" class="badge-tile earned" data-badge="' + n + '" aria-label="' + lbl + '">' + inner + '</button></div>'
+               : '<div role="listitem" class="badge-tile locked" aria-label="' + lbl + '">' + inner + '</div>';
+  }).join('');
+  document.querySelectorAll('.badge-tile.earned').forEach(b => b.addEventListener('click', ()=> openBadgeShare(Number(b.dataset.badge))));
+}
+function checkBadges(fromCompletion){
+  const st = computeStats(monthlyProgress, new Date()); let fresh = [];
+  BADGE_STEPS.forEach(n=>{ if(st.longest >= n && !prefs.badges[n]){ prefs.badges[n] = localDateStr(new Date()); fresh.push(n); } });
+  if(fresh.length){ savePrefs(prefs); if(fromCompletion){ const top = Math.max.apply(null, fresh); setTimeout(()=> showBadgePopup(top), 1600); } }
+  renderBadges(st);
+}
+const badgeOverlay = document.getElementById('badgeOverlay');
+let badgeCurrent = 7;
+function showBadgePopup(n){
+  badgeCurrent = n;
+  document.getElementById('badgeBig').innerHTML = badgeSvg(n, false);
+  document.getElementById('badgeText').textContent = t('สวดต่อเนื่องครบ {n} แล้ว สาธุ', { n:nd(n) });
+  badgeOverlay.style.display = 'flex'; celebrate(true); vibrate([100,50,100,50,200]);
+}
+document.getElementById('badgeCloseBtn').addEventListener('click', ()=>{ badgeOverlay.style.display = 'none'; });
+document.getElementById('badgeShareBtn').addEventListener('click', ()=>{ badgeOverlay.style.display = 'none'; openBadgeShare(badgeCurrent); });
+async function openBadgeShare(n){
+  try{ if(document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,1500))]); }catch(e){}
+  const W = 1080, H = 1080, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const FONT = '"Raleway","Sarabun","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif', HEAD = '"Lora","Noto Serif Thai","Sarabun",serif';
+  const bg = c.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#f5f0ff'); bg.addColorStop(1,'#ecfdf5'); c.fillStyle = bg; c.fillRect(0,0,W,H);
+  const col = BADGE_COL[n];
+  const glow = c.createRadialGradient(W/2,420,20,W/2,420,460); glow.addColorStop(0,col[0] + '66'); glow.addColorStop(1,col[0] + '00'); c.fillStyle = glow; c.fillRect(0,0,W,H);
+  c.textAlign = 'center';
+  const g = c.createLinearGradient(W/2-230,190,W/2+230,650); g.addColorStop(0,col[0]); g.addColorStop(1,col[1]);
+  c.beginPath(); c.arc(W/2,420,230,0,Math.PI*2); c.fillStyle = g; c.fill();
+  c.lineWidth = 8; c.strokeStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(W/2,420,196,0,Math.PI*2); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.moveTo(W/2,255); c.bezierCurveTo(W/2+34,320,W/2+100,335,W/2+100,395); c.bezierCurveTo(W/2+100,445,W/2+55,480,W/2,480); c.bezierCurveTo(W/2-55,480,W/2-100,445,W/2-100,395); c.bezierCurveTo(W/2-100,335,W/2-34,320,W/2,255); c.fill();
+  c.fillStyle = '#fff'; c.font = '800 ' + (n >= 100 ? 120 : 140) + 'px ' + FONT; c.fillText(String(n), W/2, 585);
+  c.fillStyle = '#4c1d95'; c.font = '700 64px ' + HEAD; c.fillText(t('สวดต่อเนื่อง {n}', { n:nd(n) }), W/2, 790);
+  c.fillStyle = '#5b21b6'; c.font = '600 40px ' + FONT; c.fillText(t('ป้ายความสำเร็จ · อิติปิโส'), W/2, 860);
+  c.fillStyle = '#7c6aa8'; c.font = '500 32px ' + FONT; c.fillText(t('นับรอบสวดอิติปิโสตามอายุ'), W/2, 1010);
+  showShareCanvas(cv, 'itipiso-badge-' + n + '.png', t('ป้ายสวดต่อเนื่อง {n}', { n:nd(n) }), t('ป้ายความสำเร็จ'));
+}
+
+/* ===== Tap counter (full-screen) ===== */
+var tapOverlay = document.getElementById('tapOverlay'), tapBig = document.getElementById('tapBig'), tapNum = document.getElementById('tapNum'), tapOf = document.getElementById('tapOf'), tapHint = document.getElementById('tapHint');
+const tapTickEl = document.getElementById('tapTick');
+let tapLast = 0, wakeLock = null;
+function tick(){
+  const c = ensureCtx(); if(!c) return;
+  try{ const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime;
+    o.type = 'sine'; o.frequency.value = 880; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.18, t0+0.01); g.gain.exponentialRampToValueAtTime(0.001, t0+0.14);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0+0.16); }catch(e){}
+}
+function updateTap(){
+  if(tapOverlay.style.display === 'none') return;
+  const done = targetRounds > 0 && currentCount >= targetRounds;
+  tapNum.textContent = currentCount; tapOf.textContent = '/ ' + targetRounds;
+  tapHint.textContent = done ? t('สวดครบแล้ววันนี้ 🙏') : t('แตะที่ใดก็ได้บนหน้าจอเพื่อนับ 1 รอบ');
+  tapBig.setAttribute('aria-label', done ? t('สวดครบแล้ววันนี้ {a} จาก {b} รอบ', { a:currentCount, b:targetRounds }) : t('แตะเพื่อนับ 1 รอบ ตอนนี้ {a} จาก {b} รอบ', { a:currentCount, b:targetRounds }));
+}
+function tapCount(){
+  const now = Date.now(); if(now - tapLast < 300) return; tapLast = now;       // ignore accidental double taps
+  if(!started || currentCount >= targetRounds) return;
+  chantBtn.click();
+  if(prefs.tapTick) tick();
+  if(currentCount >= targetRounds && prefs.audioBell) setTimeout(ringBell, 250);
+  tapBig.classList.remove('pulse'); void tapBig.offsetWidth; tapBig.classList.add('pulse');
+  updateTap();
+}
+async function getWake(){ try{ if('wakeLock' in navigator && !wakeLock){ wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', ()=>{ wakeLock = null; }); } }catch(e){} }
+function dropWake(){ try{ if(wakeLock) wakeLock.release(); }catch(e){} wakeLock = null; }
+function openTap(){
+  if(!started) return;
+  rolloverCheck(); tapTickEl.checked = prefs.tapTick !== false;
+  tapOverlay.style.display = 'flex'; updateTap(); tapBig.focus(); getWake(); ensureCtx();
+}
+function closeTap(){ tapOverlay.style.display = 'none'; dropWake(); }
+document.getElementById('tapModeBtn').addEventListener('click', openTap);
+document.getElementById('tapExit').addEventListener('click', closeTap);
+tapTickEl.addEventListener('change', ()=>{ prefs.tapTick = tapTickEl.checked; savePrefs(prefs); });
+tapOverlay.addEventListener('click', e=>{ if(e.target.closest('.tap-top')) return; tapCount(); });
+document.addEventListener('keydown', e=>{
+  if(tapOverlay.style.display === 'none') return;
+  if(['AudioVolumeUp','AudioVolumeDown','MediaTrackNext','ArrowUp','ArrowDown','PageDown','PageUp'].indexOf(e.key) > -1){ e.preventDefault(); tapCount(); }
+});
+new MutationObserver(()=>{ if(tapOverlay.style.display === 'none') dropWake(); }).observe(tapOverlay, { attributes:true, attributeFilter:['style'] });
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && tapOverlay.style.display !== 'none') getWake(); });
+
+/* ===== Celebration effect ===== */
+const fxCanvas = document.getElementById('fxCanvas');
+let fxRaf = 0;
+function celebrate(big){
+  if(effReduce()) return;
+  const c = fxCanvas, ctx = c.getContext && c.getContext('2d'); if(!ctx) return;
+  cancelAnimationFrame(fxRaf);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = window.innerWidth, H = window.innerHeight;
+  c.width = Math.round(W*dpr); c.height = Math.round(H*dpr); c.style.display = 'block'; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cols = ['#a78bfa','#7c3aed','#34d399','#fbbf24','#f9a8d4','#ffffff'], n = big ? 220 : 130, k = Math.min(1.4, Math.max(.6, W/700));
+  const ps = [];
+  for(let i=0;i<n;i++){
+    const a = -Math.PI/2 + (Math.random()-.5)*1.7, sp = (8 + Math.random()*(big?12:9))*k;
+    ps.push({ x:W/2+(Math.random()-.5)*60, y:H*0.9, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, w:7+Math.random()*9, h:4+Math.random()*5, r:Math.random()*6.28, vr:(Math.random()-.5)*.3, ph:Math.random()*6.28, col:cols[i%cols.length] });
+  }
+  const T = big ? 4200 : 3400, t0 = performance.now(); let last = t0;
+  function frame(now){
+    const el = now - t0, dt = Math.min(2, (now-last)/16.7); last = now;
+    ctx.clearRect(0,0,W,H);
+    if(el < 1400){                              // soft golden halo expanding from the centre
+      const q = el/1400, g = ctx.createRadialGradient(W/2,H*.45,0,W/2,H*.45,Math.max(W,H)*(.15+q*.5));
+      g.addColorStop(0,'rgba(251,191,36,'+(0.35*(1-q))+')'); g.addColorStop(.5,'rgba(167,139,250,'+(0.18*(1-q))+')'); g.addColorStop(1,'rgba(167,139,250,0)');
+      ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    }
+    const fade = el > T-900 ? Math.max(0,(T-el)/900) : 1;
+    ps.forEach(p=>{
+      p.vy += .24*dt; p.vx *= Math.pow(.992,dt); p.x += p.vx*dt + Math.sin(el/300+p.ph)*.6; p.y += p.vy*dt; p.r += p.vr*dt;
+      ctx.save(); ctx.globalAlpha = fade; ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.scale(1, Math.cos(el/200+p.ph));
+      ctx.fillStyle = p.col; ctx.beginPath(); ctx.ellipse(0,0,p.w/2,p.h/2,0,0,6.283); ctx.fill(); ctx.restore();
+    });
+    if(el < T) fxRaf = requestAnimationFrame(frame); else { ctx.clearRect(0,0,W,H); c.style.display = 'none'; }
+  }
+  fxRaf = requestAnimationFrame(frame);
+}
+/* ===== Guided chanting audio ===== */
+var aState = { kind:null, seq:[], idx:0, playing:false, extra:null, timer:null, err:false };
+const AUDIO_FILES = { short:'audio/short.m4a', buddha:'audio/buddha.m4a', dhamma:'audio/dhamma.m4a', sangha:'audio/sangha.m4a', kroatnam:'audio/kroatnam.m4a', metta:'audio/metta.m4a' };
+const AUDIO_SEQ = { short:['short'], full:['buddha','dhamma','sangha'] };
+const AUDIO_NAMES = { short:'บทย่อ', buddha:'พุทธคุณ', dhamma:'ธรรมคุณ', sangha:'สังฆคุณ', kroatnam:'บทกรวดน้ำ', metta:'บทแผ่เมตตา' };
+const audioEl = new Audio(); audioEl.preload = 'none';
+try{ audioEl.preservesPitch = true; audioEl.webkitPreservesPitch = true; }catch(e){}
+const audioPlayBtn = document.getElementById('audioPlayBtn'), audioPlayLbl = document.getElementById('audioPlayLbl'), audioStopBtn = document.getElementById('audioStopBtn');
+const audioNow = document.getElementById('audioNow');
+const audAuto = document.getElementById('audAuto'), audRepeat = document.getElementById('audRepeat'), audBell = document.getElementById('audBell');
+const spdBtns = Array.from(document.querySelectorAll('.spd-btn[data-speed]'));
+const listenBtns = Array.from(document.querySelectorAll('.listen-btn'));
+let audCtx = null;
+function ensureCtx(){
+  try{
+    if(!audCtx){ const C = window.AudioContext || window.webkitAudioContext; if(C) audCtx = new C(); }
+    if(audCtx && audCtx.state === 'suspended') audCtx.resume();
+  }catch(e){}
+  return audCtx;
+}
+function ringBell(){
+  const c = ensureCtx(); if(!c) return;
+  try{
+    const t0 = c.currentTime + 0.02, base = 520;
+    [[1,1],[2.76,.5],[5.4,.25],[8.93,.12]].forEach(([m,a])=>{
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = base*m;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.22*a, t0+0.01); g.gain.exponentialRampToValueAtTime(0.0005, t0 + 3.2/(m>1?(1+m*0.12):1));
+      o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0+3.3);
+    });
+  }catch(e){}
+}
+function audioName(k){ return t(AUDIO_NAMES[k]); }
+function setAudioNow(msg, isErr){ audioNow.textContent = msg || ''; audioNow.classList.toggle('err', !!isErr); }
+function applyHighlight(){
+  const kids = chantParts ? Array.from(chantParts.children) : [];
+  kids.forEach(k=>{ k.classList.remove('playing'); k.removeAttribute('aria-current'); });
+  if(aState.kind === 'round' && aState.playing){
+    const i = prefs.mode === 'full' ? aState.idx : 0;
+    const el = kids[i]; if(el){ el.classList.add('playing'); el.setAttribute('aria-current','true'); }
+  }
+}
+function renderAudioUI(){
+  const active = aState.kind === 'round';
+  audioPlayLbl.textContent = t(active ? (aState.playing ? 'หยุดชั่วคราว' : 'เล่นต่อ') : 'ฟังเสียงนำสวด');
+  audioStopBtn.disabled = !aState.kind;
+  spdBtns.forEach(b=> b.setAttribute('aria-pressed', String(parseFloat(b.dataset.speed) === prefs.audioSpeed)));
+  audAuto.checked = prefs.audioAuto; audBell.checked = prefs.audioBell;
+  audRepeat.checked = prefs.audioRepeat; audRepeat.disabled = !prefs.audioAuto;
+  listenBtns.forEach(b=>{
+    const on = aState.kind === 'extra' && aState.extra === b.dataset.extra;
+    b.querySelector('.listen-lbl').textContent = t(on && aState.playing ? '■ หยุดฟัง' : '▶ ฟังเสียง');
+  });
+  if(aState.err) return;
+  if(aState.kind === 'round'){
+    const total = aState.seq.length;
+    setAudioNow(t(aState.playing ? 'กำลังเล่น: {name} ({a}/{b})' : 'หยุดชั่วคราว: {name} ({a}/{b})', { name:audioName(aState.seq[aState.idx]), a:aState.idx+1, b:total }));
+  } else if(aState.kind === 'extra'){
+    setAudioNow(t(aState.playing ? 'กำลังเล่น: {name}' : 'หยุดชั่วคราว: {name}', { name:audioName(aState.extra) }));
+  } else setAudioNow('');
+  applyHighlight();
+  updateMediaSession();
+}
+function updateMediaSession(){
+  if(!('mediaSession' in navigator)) return;
+  try{
+    const k = aState.kind === 'round' ? aState.seq[aState.idx] : aState.extra;
+    if(k){ navigator.mediaSession.metadata = new MediaMetadata({ title: audioName(k), artist: t('นับรอบสวดอิติปิโส'), album: t('เสียงนำสวด') }); navigator.mediaSession.playbackState = aState.playing ? 'playing' : 'paused'; }
+    else navigator.mediaSession.playbackState = 'none';
+  }catch(e){}
+}
+function loadAndPlay(key){
+  const url = AUDIO_FILES[key];
+  if(!audioEl.src || audioEl.getAttribute('data-k') !== key){ audioEl.src = url; audioEl.setAttribute('data-k', key); }
+  audioEl.playbackRate = prefs.audioSpeed; audioEl.defaultPlaybackRate = prefs.audioSpeed;
+  aState.err = false;
+  const pr = audioEl.play();
+  if(pr && pr.catch) pr.catch(onAudioFail);
+}
+function onAudioFail(){
+  if(aState.kind === null && !aState.playing && !aState.err) return;
+  const was = aState.kind;
+  clearTimeout(aState.timer);
+  aState.kind = null; aState.playing = false; aState.extra = null; aState.seq = []; aState.idx = 0; aState.err = true;
+  renderAudioUI();
+  setAudioNow(t('เล่นเสียงไม่ได้ ลองกดอีกครั้ง หรือเชื่อมต่ออินเทอร์เน็ตเพื่อโหลดเสียงครั้งแรก'), true);
+  announce(t('เล่นเสียงไม่ได้'));
+  void was;
+}
+function startRound(){
+  clearTimeout(aState.timer);
+  aState.kind = 'round'; aState.seq = AUDIO_SEQ[prefs.mode] || AUDIO_SEQ.short; aState.idx = 0; aState.extra = null; aState.playing = true; aState.err = false;
+  ensureCtx();
+  loadAndPlay(aState.seq[0]); renderAudioUI();
+}
+function stopAudio(silent){
+  clearTimeout(aState.timer);
+  const had = !!aState.kind;
+  try{ audioEl.pause(); audioEl.removeAttribute('src'); audioEl.removeAttribute('data-k'); audioEl.load(); }catch(e){}
+  aState.kind = null; aState.playing = false; aState.extra = null; aState.seq = []; aState.idx = 0; aState.err = false;
+  renderAudioUI();
+  if(had && !silent) announce(t('หยุดเสียงแล้ว'));
+}
+function toggleRound(){
+  if(aState.kind === 'round'){
+    if(aState.playing){ audioEl.pause(); aState.playing = false; renderAudioUI(); announce(t('หยุดชั่วคราว')); }
+    else { aState.playing = true; ensureCtx(); const pr = audioEl.play(); if(pr && pr.catch) pr.catch(onAudioFail); renderAudioUI(); }
+  } else { if(aState.kind) stopAudio(true); startRound(); }
+}
+function toggleExtra(key){
+  if(aState.kind === 'extra' && aState.extra === key){ stopAudio(); return; }
+  if(aState.kind) stopAudio(true);
+  aState.kind = 'extra'; aState.extra = key; aState.playing = true; aState.err = false;
+  ensureCtx(); loadAndPlay(key); renderAudioUI();
+}
+function roundFinished(){
+  if(prefs.audioBell) ringBell();
+  const canCount = started && currentCount < targetRounds;
+  if(prefs.audioAuto && canCount) chantBtn.click();
+  const more = started && currentCount < targetRounds;
+  if(prefs.audioAuto && prefs.audioRepeat && more){
+    aState.playing = false; aState.idx = aState.seq.length - 1;
+    setAudioNow(t('รอบถัดไปใน 3 วินาที'));
+    aState.timer = setTimeout(()=>{ if(aState.kind === 'round') { aState.idx = 0; aState.playing = true; loadAndPlay(aState.seq[0]); renderAudioUI(); } }, 3000);
+  } else {
+    stopAudio(true);
+    announce(t(prefs.audioAuto && !more ? 'เสียงจบแล้ว ครบรอบวันนี้แล้ว' : 'เสียงจบแล้ว'));
+  }
+}
+audioEl.addEventListener('ended', ()=>{
+  if(aState.kind === 'round'){
+    if(aState.idx + 1 < aState.seq.length){ aState.idx++; loadAndPlay(aState.seq[aState.idx]); renderAudioUI(); }
+    else roundFinished();
+  } else if(aState.kind === 'extra'){ stopAudio(true); announce(t('เสียงจบแล้ว')); }
+});
+audioEl.addEventListener('error', ()=>{ if(audioEl.getAttribute('src')) onAudioFail(); });
+audioPlayBtn.addEventListener('click', toggleRound);
+audioStopBtn.addEventListener('click', ()=> stopAudio());
+listenBtns.forEach(b=> b.addEventListener('click', ()=> toggleExtra(b.dataset.extra)));
+spdBtns.forEach(b=> b.addEventListener('click', ()=>{ prefs.audioSpeed = parseFloat(b.dataset.speed); savePrefs(prefs); audioEl.playbackRate = prefs.audioSpeed; audioEl.defaultPlaybackRate = prefs.audioSpeed; renderAudioUI(); }));
+audAuto.addEventListener('change', ()=>{ prefs.audioAuto = audAuto.checked; if(!prefs.audioAuto) prefs.audioRepeat = false; savePrefs(prefs); renderAudioUI(); });
+audRepeat.addEventListener('change', ()=>{ prefs.audioRepeat = audRepeat.checked && prefs.audioAuto; savePrefs(prefs); renderAudioUI(); });
+audBell.addEventListener('change', ()=>{ prefs.audioBell = audBell.checked; savePrefs(prefs); renderAudioUI(); });
+if('mediaSession' in navigator){
+  try{
+    navigator.mediaSession.setActionHandler('play', ()=>{ if(aState.kind === 'round' && !aState.playing) toggleRound(); else if(!aState.kind) toggleRound(); else if(aState.kind === 'extra' && !aState.playing){ aState.playing = true; audioEl.play().catch(onAudioFail); renderAudioUI(); } });
+    navigator.mediaSession.setActionHandler('pause', ()=>{ if(aState.kind === 'round' && aState.playing) toggleRound(); else if(aState.kind === 'extra'){ audioEl.pause(); aState.playing = false; renderAudioUI(); } });
+    navigator.mediaSession.setActionHandler('stop', ()=> stopAudio());
+  }catch(e){}
+}
+renderAudioUI();
 
 /* ===== Reminder ===== */
 const reminderBanner = document.getElementById('reminderBanner');
@@ -1722,20 +2287,23 @@ const shareImg = document.getElementById('shareImg');
 const shareDownloadLink = document.getElementById('shareDownloadLink');
 const shareNativeBtn = document.getElementById('shareNativeBtn');
 let shareBlob = null, shareUrl = null;
+function showShareCanvas(canvas, filename, alt, label){
+  canvas.toBlob(blob=>{
+    if(!blob){ return; }
+    if(shareUrl) URL.revokeObjectURL(shareUrl);
+    shareBlob = blob; shareUrl = URL.createObjectURL(blob);
+    shareImg.src = shareUrl; shareImg.alt = alt; shareOverlay.setAttribute('aria-label', label); shareDownloadLink.href = shareUrl;
+    shareDownloadLink.download = filename;
+    shareNativeBtn.style.display = (navigator.share) ? '' : 'none';
+    shareOverlay.style.display = 'flex';
+  }, 'image/png');
+}
 async function openShareCard(){
   try{ if(document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,1500))]); }catch(e){}
   const sum = monthSummary(monthlyProgress, selectedMonth.getFullYear(), selectedMonth.getMonth()+1, new Date());
   const canvas = document.createElement('canvas');
   drawSummaryCard(canvas, sum);
-  canvas.toBlob(blob=>{
-    if(!blob){ return; }
-    if(shareUrl) URL.revokeObjectURL(shareUrl);
-    shareBlob = blob; shareUrl = URL.createObjectURL(blob);
-    shareImg.src = shareUrl; shareDownloadLink.href = shareUrl;
-    shareDownloadLink.download = 'itipiso-' + sum.year + '-' + pad2(sum.month) + '.png';
-    shareNativeBtn.style.display = (navigator.share) ? '' : 'none';
-    shareOverlay.style.display = 'flex';
-  }, 'image/png');
+  showShareCanvas(canvas, 'itipiso-' + sum.year + '-' + pad2(sum.month) + '.png', t('ภาพสรุปการสวดมนต์ประจำเดือน'), t('ภาพสรุปเดือน'));
 }
 document.getElementById('shareMonthBtn').addEventListener('click', openShareCard);
 document.getElementById('shareCloseBtn').addEventListener('click', ()=>{ shareOverlay.style.display = 'none'; });
@@ -1769,14 +2337,34 @@ window.addEventListener('appinstalled', ()=>{ installRow.style.display = 'none';
 })();
 
 /* ===== Language & onboarding ===== */
-function setAgeHint(v){ ageHint.textContent = t('จะสวด {n} รอบตามอายุของคุณ', { n: v > 0 ? v : 0 }); }
+function inputGoal(){            // what the start-screen inputs currently say (0 = invalid)
+  if(prefs.goalMode === '108') return 108;
+  const v = parseInt(prefs.goalMode === 'custom' ? customInput.value : ageInput.value, 10);
+  const max = prefs.goalMode === 'custom' ? 1000 : 120;
+  return (v > 0 && v <= max) ? v : 0;
+}
+function updateGoalHint(){
+  const n = inputGoal();
+  let h = prefs.goalMode === 'age' ? t('จะสวด {n} รอบตามอายุของคุณ', { n:n }) : (prefs.goalMode === 'custom' ? t('จะสวด {n} รอบต่อวัน', { n:n }) : t('จะสวด 108 รอบต่อวัน (ใช้เวลานาน แนะนำโหมดแตะนับหรือเสียงนำสวดต่อเนื่อง)'));
+  const info = wanPhraInfo(new Date().getFullYear(), new Date().getMonth()+1, new Date().getDate());
+  if(prefs.wanPhraBig && info && info.wp && n < 108) h += ' · ' + t('วันนี้วันพระ เป้าหมายเป็น 108 รอบ');
+  ageHint.textContent = h;
+}
+function setAgeHint(){ updateGoalHint(); }
+function syncGoalUI(){
+  goalBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.goal === prefs.goalMode)));
+  document.getElementById('ageBlock').style.display = prefs.goalMode === 'age' ? '' : 'none';
+  document.getElementById('customBlock').style.display = prefs.goalMode === 'custom' ? '' : 'none';
+  wpSwitch.checked = !!prefs.wanPhraBig;
+  updateGoalHint(); startBtn.disabled = !inputGoal();
+}
 const langBtns = Array.from(document.querySelectorAll('.lang-btn'));
 function setLang(l, persist){
   lang = (l === 'en') ? 'en' : 'th';
   if(persist !== false){ prefs.lang = lang; savePrefs(prefs); }
   walkI18n();
   langBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
-  setAgeHint(startScreen.style.display === 'none' ? targetRounds : (parseInt(ageInput.value) || 0));
+  updateGoalHint(); renderBadges(); renderWanPhra();
   renderMonthHeader(); renderCalendarGrid(); renderChantUI(); renderChantText(); renderBackupInfo(); syncReminderUI();
   backupStatus.textContent = ''; remStatus.textContent = '';
   if(onboardEl.style.display !== 'none') obRender();
@@ -1829,11 +2417,16 @@ const hcToggle = document.getElementById('hcToggle'), rmToggle = document.getEle
 const fontValue = document.getElementById('fontValue');
 const mq = q => (window.matchMedia ? window.matchMedia(q).matches : false);
 function effContrast(){ return prefs.contrast !== null ? prefs.contrast : mq('(prefers-contrast: more)'); }
+function effDark(){ if(effContrast()) return false; return prefs.theme ? prefs.theme === 'dark' : mq('(prefers-color-scheme: dark)'); }
 function effReduce(){ return prefs.reduceMotion !== null ? prefs.reduceMotion : mq('(prefers-reduced-motion: reduce)'); }
 function applyDisplay(){
   document.documentElement.style.fontSize = prefs.fontScale + '%';
   document.body.classList.toggle('hc', effContrast());
   document.body.classList.toggle('rm', effReduce());
+  const dk = effDark();
+  document.documentElement.classList.toggle('dk', dk);
+  const tc = document.querySelector('meta[name="theme-color"]'); if(tc) tc.setAttribute('content', dk ? '#1a1230' : '#7C3AED');
+  document.querySelectorAll('.theme-btn').forEach(b=> b.setAttribute('aria-pressed', String((b.dataset.theme === 'auto' ? !prefs.theme : prefs.theme === b.dataset.theme))));
   sceneState.reduce = effReduce(); if(sceneState.kick) sceneState.kick();
   hcToggle.checked = effContrast(); rmToggle.checked = effReduce(); hapToggle.checked = prefs.haptics !== false;
   fontValue.textContent = prefs.fontScale + '%';
@@ -1850,10 +2443,12 @@ function stepFont(d){
 document.getElementById('fontReset').addEventListener('click', ()=>{ prefs.fontScale = 100; savePrefs(prefs); applyDisplay(); });
 hcToggle.addEventListener('change', ()=>{ prefs.contrast = hcToggle.checked; savePrefs(prefs); applyDisplay(); });
 rmToggle.addEventListener('change', ()=>{ prefs.reduceMotion = rmToggle.checked; savePrefs(prefs); applyDisplay(); });
+document.querySelectorAll('.theme-btn').forEach(b=> b.addEventListener('click', ()=>{ prefs.theme = b.dataset.theme === 'auto' ? null : b.dataset.theme; savePrefs(prefs); applyDisplay(); announce(b.textContent); }));
+try{ const dmq = window.matchMedia('(prefers-color-scheme: dark)'); (dmq.addEventListener ? dmq.addEventListener('change', applyDisplay) : dmq.addListener && dmq.addListener(applyDisplay)); }catch(e){}
 hapToggle.addEventListener('change', ()=>{ prefs.haptics = hapToggle.checked; savePrefs(prefs); if(prefs.haptics) vibrate(60); });
 
 // Dialog behaviour: focus moves in, Tab stays inside, Esc closes, focus returns to the opener
-['resetConfirmOverlay','shareOverlay','onboard'].forEach(id=>{
+['resetConfirmOverlay','shareOverlay','onboard','tapOverlay','badgeOverlay'].forEach(id=>{
   const el = document.getElementById(id); let opener = null, open = false;
   const focusables = () => Array.from(el.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(x => x.offsetParent !== null);
   new MutationObserver(()=>{
@@ -1862,7 +2457,7 @@ hapToggle.addEventListener('change', ()=>{ prefs.haptics = hapToggle.checked; sa
     else if(!nowOpen && open){ open = false; try{ if(opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll:true }); }catch(e){} }
   }).observe(el, { attributes:true, attributeFilter:['style'] });
   el.addEventListener('keydown', e=>{
-    if(e.key === 'Escape' && id !== 'onboard') el.style.display = 'none';
+    if(e.key === 'Escape' && id !== 'onboard') { el.style.display = 'none'; if(id === 'tapOverlay') dropWake(); }
     if(e.key === 'Tab'){
       const f = focusables(); if(!f.length) return;
       if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); }
@@ -1900,13 +2495,14 @@ renderChantText();
 syncReminderUI();
 applyDisplay();
 (function restoreSession(){
-  if(prefs.age){ ageInput.value = prefs.age; setAgeHint(prefs.age); startBtn.disabled = false; }
+  if(prefs.age) ageInput.value = prefs.age;
+  if(prefs.customTarget) customInput.value = prefs.customTarget;
+  syncGoalUI();
   const sess = loadSession(new Date());
   if(sess){
     targetRounds = sess.target; currentCount = sess.count; started = true; sessionDate = sess.date;
     lastMilestone = [80,50,30].find(m => (currentCount/targetRounds)*100 >= m) || 0;
     sceneState.progress = (currentCount/targetRounds)*100; sceneState.complete = currentCount === targetRounds;
-    ageInput.value = targetRounds; setAgeHint(targetRounds); startBtn.disabled = false;
     startScreen.style.display = 'none'; chantScreen.style.display = 'block';
     renderChantUI();
   }
